@@ -41,7 +41,7 @@ You don't need to know how to code. You tell Claude or ChatGPT what you want, lo
 | To change | Edit |
 |---|---|
 | Phone, email, service areas, payment types, social links, Google rating and review count | `src/data/business.ts` |
-| Hours | **Four places**, listed below |
+| Hours | **Five places**, listed below |
 | Customer reviews, job stories, trailer load sizes | `src/data/business.ts` |
 | Service pages: wording, questions, Google titles | `src/data/services.ts` |
 | Home page | `src/pages/index.astro` |
@@ -53,12 +53,13 @@ You don't need to know how to code. You tell Claude or ChatGPT what you want, lo
 
 ### Changing hours
 
-Hours are typed in four places. Change all of them:
+Hours are typed in five places. Change all of them:
 
 1. `src/data/business.ts`: `hoursText`
 2. `src/data/schema.ts`: `openingHoursSpecification` (what Google reads)
 3. `src/pages/faq.astro`: "Do you work weekends?"
 4. `src/data/services.ts`: "What hours can you work?"
+5. `src/pages/service-areas.astro`: the intro paragraph
 
 Update your Google Business Profile to match.
 
