@@ -36,6 +36,20 @@ You don't need to know how to code. You tell Claude or ChatGPT what you want, lo
 - "Replace the dumpster photo everywhere with the one I attached."
 - "Add a new service page for piano removal."
 
+## Pages on the site
+
+| Page | Address |
+|---|---|
+| Home | `/` |
+| Services | `/services/` |
+| Each of the 19 services | `/services/<name>/`, for example `/services/dumpster-rentals/` |
+| Load size | `/load-size/` |
+| Jobs | `/jobs/` |
+| Service area | `/service-areas/` |
+| FAQ | `/faq/` |
+| About | `/about/` |
+| Contact | `/contact/` |
+
 ## Where everything is
 
 | To change | Edit |
@@ -83,8 +97,7 @@ Files that start with `real-` are your own job photos.
 ## Rules for Claude, ChatGPT or a developer
 
 - Make only the change that was asked for.
-- Never make up reviews, prices, ratings, licenses or job stories. Ask Gabe.
-- Prices are left off the site on purpose. Every job is "call or text for a free quote."
+- Never make up reviews, ratings, licenses or job stories. Ask Gabe.
 - Business facts belong in `src/data/business.ts`. Reuse them from there instead of typing them again.
 - If you rename or remove a page, add a redirect from the old address in `public/_redirects`.
 - Run `npm run build` before creating a pull request. It must finish without errors.
