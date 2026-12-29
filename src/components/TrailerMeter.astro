@@ -1,0 +1,247 @@
+---
+import { biz, loads } from '../data/business';
+
+const startIndex = loads.findIndex((load) => load.id === '1-2');
+const start = loads[startIndex];
+// Server-rendered fill state, so the default picture is right before any script runs.
+const piece = (min: number) => (start.fill >= min ? 'piece on' : 'piece');
+const tick = (id: string) => (id === 'min' ? 'Min' : id === 'full' ? 'Full' : id.replace('-', '/'));
+
+// The heap behind the items at each load, so gaps read as more junk and not as an empty bed.
+const heap: [number, string][] = [
+  [1, 'M250 350V128L352 70 548 26 742 56 925 130V350z'],
+  [0.75, 'M250 350V142L420 126 730 128 925 182V350z'],
+  [0.625, 'M250 350V176L420 164 720 166 925 226V350z'],
+  [0.5, 'M250 350V216L420 206 700 210 925 262V350z'],
+  [0.375, 'M250 350V262L370 238 600 236 778 292V350z'],
+  [0.25, 'M250 350V276L340 250 480 252 610 292 628 350z'],
+];
+// [load it appears at, item, x, y, rotation, scale]. y is the item's base. Painted back to front, so the top of the pile goes first.
+const junk: [number, string, number, number, number, number][] = [
+  // Full: crowned well over the rails
+  [1, 'box', 372, 92, -10, 0.9],
+  [1, 'tire', 620, 74, 0, 0.8],
+  [1, 'mattress', 304, 96, -12, 1],
+  [1, 'bag', 538, 122, -5, 0.95],
+  [1, 'bag', 330, 122, 6, 0.8],
+  [1, 'box', 668, 116, 12, 0.82],
+  [1, 'box', 494, 86, -7, 1],
+  [1, 'chair', 584, 110, 11, 0.86],
+  [1, 'bag', 424, 104, 8, 1],
+  [1, 'plank', 640, 84, 16, 1],
+  [1, 'fridge', 752, 196, 24, 0.72],
+  [1, 'carpet', 690, 134, 12, 0.95],
+  [1, 'box', 298, 132, 5, 0.9],
+  // 3/4: level with the rails
+  [0.75, 'mattress', 272, 172, -3, 0.95],
+  [0.75, 'tire', 500, 168, 0, 0.75],
+  [0.75, 'plank', 556, 170, -3, 1],
+  [0.75, 'carpet', 610, 166, 8, 0.95],
+  [0.75, 'box', 806, 196, 4, 0.72],
+  // 5/8
+  [0.625, 'carpet', 262, 206, -3, 1],
+  [0.625, 'bag', 348, 230, 0, 0.84],
+  [0.625, 'dresser', 446, 256, -2, 0.92],
+  [0.625, 'box', 568, 224, 3, 0.74],
+  [0.625, 'carpet', 664, 216, 7, 1],
+  [0.625, 'tv', 826, 240, 4, 0.8],
+  // 1/2: the whole floor is covered
+  [0.5, 'box', 262, 262, 3, 0.8],
+  [0.5, 'bag', 398, 290, -4, 0.9],
+  [0.5, 'mattress', 606, 262, 7, 1],
+  [0.5, 'box', 800, 292, -3, 0.88],
+  [0.5, 'tire', 790, 350, 0, 1],
+  [0.5, 'bag', 856, 350, 0, 1.02],
+  // 3/8
+  [0.375, 'plank', 500, 272, 3, 0.95],
+  [0.375, 'washer', 690, 350, 0, 1],
+  [0.375, 'bag', 616, 350, 0, 1.06],
+  // 1/4
+  [0.25, 'mattress', 268, 284, -5, 0.96],
+  [0.25, 'tire', 484, 350, 0, 0.82],
+  [0.25, 'box', 524, 350, -2, 1.1],
+  // 1/8: one large item
+  [0.125, 'sofa', 346, 350, 0, 0.82],
+  // Minimum: a single chair
+  [0.06, 'chair', 262, 350, 0, 0.88],
+];
+---
+<div class="tm on-steel plate" data-trailer-meter>
+  <div class="wrap tm-in">
+    <div class="tm-read">
+      <output for="tm-range" aria-live="polite">
+        <span class="tm-size" data-label>{start.label}</span>
+        <span class="tm-what"><span class="tm-volume" data-volume>{start.volume}</span></span>
+      </output>
+      <a class="btn btn-red" href={biz.tel}>Call for a free quote</a>
+    </div>
+
+    <div class="tm-stage">
+      <svg viewBox="0 0 1000 470" role="img" aria-label="Side view of a red HM Haulaway dump trailer. Junk heaps up in the bed to match the load you choose.">
+        <defs>
+          <pattern id="tm-tread" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <path d="M3 7h9M15 18V9" stroke="#85100d" stroke-width="3" stroke-linecap="round" />
+          </pattern>
+          <g id="j-box"><path d="M0 0V-58H76V0z" fill="#c8995f" /><path d="M56 0V-58H76V0z" fill="#a97d48" /><path d="M0-58 10-70H66L76-58z" fill="#e0b985" /><path d="M28-58V-34" stroke="#f1e7cd" stroke-width="7" /></g>
+          <g id="j-bag"><path d="M4 0C-10-24 6-50 30-57L26-68 42-70 44-57C66-50 82-26 72 0z" fill="#2a2e31" /><path d="M16-14C12-28 20-40 30-45" fill="none" stroke="#68727a" stroke-width="3" stroke-linecap="round" /></g>
+          <g id="j-mattress"><rect y="-46" width="236" height="46" rx="12" fill="#f4efe0" /><path d="M0-14H236" stroke="#6b8fb5" stroke-width="5" /><path d="M24-30h4M60-30h4M96-30h4M132-30h4M168-30h4M204-30h4" stroke="#a8a48d" stroke-width="5" stroke-linecap="round" /></g>
+          <g id="j-sofa"><path d="M14-82H176Q186-82 186-72V-40H4V-72Q4-82 14-82z" fill="#4f7a47" /><rect x="-8" y="-52" width="28" height="44" rx="7" fill="#3f6339" /><rect x="170" y="-52" width="28" height="44" rx="7" fill="#3f6339" /><path d="M20-34H170V-8H20z" fill="#5f8f55" /><path d="M95-34V-8" stroke="#3f6339" stroke-width="3" /><path d="M2-8H188V-3H2z" fill="#2a2e31" /></g>
+          <g id="j-chair"><path d="M10-98Q40-106 70-98L74-40H6z" fill="#b5502a" /><rect x="-6" y="-58" width="20" height="44" rx="6" fill="#8e3c1e" /><rect x="66" y="-58" width="20" height="44" rx="6" fill="#8e3c1e" /><path d="M10-36H70V-14H10z" fill="#cf6a3e" /><path d="M6-14V0H14V-14zM66-14V0H74V-14z" fill="#2a2e31" /></g>
+          <g id="j-fridge"><rect y="-156" width="78" height="156" rx="6" fill="#e6e3d6" /><path d="M0-104H78" stroke-width="4" /><path d="M64-126V-112M64-94V-58" stroke="#6d7064" stroke-width="6" stroke-linecap="round" /><path d="M58 0V-156H78V0z" fill="#c9c6b6" stroke="none" opacity=".7" /></g>
+          <g id="j-washer"><rect y="-88" width="78" height="88" rx="4" fill="#d9dbd2" /><path d="M0-68H78" /><circle cx="39" cy="-33" r="21" fill="#546570" /><circle cx="39" cy="-33" r="11" fill="#8fa3ad" stroke="none" /><path d="M8-78h20M56-78h8" stroke="#6d7064" stroke-width="4" /></g>
+          <g id="j-dresser"><rect y="-88" width="112" height="82" fill="#8a5c33" /><path d="M0-61H112M0-34H112" /><path d="M50-74h12M50-47h12M50-20h12" stroke="#e2c9a0" stroke-width="5" stroke-linecap="round" /><path d="M6-6V0H16V-6zM96-6V0H106V-6z" fill="#2a2e31" /></g>
+          <g id="j-tv"><rect y="-62" width="94" height="58" rx="3" fill="#2a2e31" /><path d="M8-54H86V-12H8z" fill="#46545c" stroke="none" /><path d="M20-44 42-24" stroke="#7d8e97" stroke-width="3" /><path d="M34-4H60V0H34z" fill="#2a2e31" /></g>
+          <g id="j-tire"><circle cx="30" cy="-30" r="29" fill="#25282a" /><circle cx="30" cy="-30" r="13" fill="#a9ac9f" /></g>
+          <g id="j-carpet"><rect y="-36" width="178" height="36" rx="4" fill="#7c8f8a" /><path d="M24-36V0M62-36V0M104-36V0M146-36V0" stroke="#5d6e6a" stroke-width="3" /><circle cx="178" cy="-18" r="18" fill="#94a7a2" /><path d="M178-26a8 8 0 1 1-7 11" fill="none" stroke="#5d6e6a" stroke-width="3" /></g>
+          <g id="j-plank"><rect y="-14" width="170" height="14" fill="#d9b67b" /><rect x="14" y="-26" width="150" height="12" fill="#c29c5f" /></g>
+        </defs>
+
+        <!-- Ground -->
+        <path d="M0 456H1000" stroke="#f6f3e8" stroke-width="4" />
+
+        <!-- Tongue, jack and coupler stay on the ground line; the bed rides on the springs. -->
+        <g stroke="#121314" stroke-width="3" stroke-linejoin="round">
+          <rect x="104" y="392" width="14" height="52" fill="#3a3d3e" />
+          <rect x="90" y="442" width="42" height="12" fill="#17191a" />
+          <path d="M18 372H52L138 352V392L52 392H18z" fill="#a91713" />
+          <rect x="8" y="366" width="28" height="22" rx="4" fill="#3a3d3e" />
+        </g>
+
+        <!-- Tandem axle -->
+        <g stroke="#121314" stroke-width="3">
+          <circle cx="526" cy="404" r="50" fill="#1b1d1e" /><circle cx="526" cy="404" r="27" fill="#c9cbbf" /><circle cx="526" cy="404" r="9" fill="#5a5e60" />
+          <circle cx="650" cy="404" r="50" fill="#1b1d1e" /><circle cx="650" cy="404" r="27" fill="#c9cbbf" /><circle cx="650" cy="404" r="9" fill="#5a5e60" />
+        </g>
+
+        <g class="tm-body">
+          <!-- Painted inside of the far wall -->
+          <rect x="240" y="124" width="700" height="228" fill="#6b120f" />
+          <path d="M340 124V352M440 124V352M540 124V352M640 124V352M740 124V352M840 124V352" stroke="#581009" stroke-width="4" />
+
+          {heap.map(([min, d]) => <g class={piece(min)} data-min={min}><path d={d} fill="#3a2e26" /></g>)}
+          <g stroke="#121314" stroke-width="3" stroke-linejoin="round">
+            {junk.map(([min, item, x, y, rotate, scale]) => (
+              <g class={piece(min)} data-min={min}><use href={`#j-${item}`} transform={`translate(${x} ${y}) rotate(${rotate}) scale(${scale})`} /></g>
+            ))}
+          </g>
+
+          <!-- Near wall: an open cutaway of posts, so you can see the load inside the bed. -->
+          <g fill="#d3211c" stroke="#121314" stroke-width="3" stroke-linejoin="round">
+            <rect x="130" y="112" width="812" height="20" />
+            <rect x="130" y="132" width="122" height="220" />
+            <rect x="412" y="132" width="11" height="220" /><rect x="586" y="132" width="11" height="220" /><rect x="760" y="132" width="11" height="220" />
+            <rect x="930" y="132" width="24" height="220" />
+            <rect x="118" y="348" width="836" height="44" />
+          </g>
+          <rect x="118" y="348" width="836" height="44" fill="url(#tm-tread)" />
+
+          <!-- Fender over the axle, tail and marker lights -->
+          <path d="M462 392V374Q462 334 510 334H666Q714 334 714 374V392z" fill="#a91713" stroke="#121314" stroke-width="3" />
+          <g stroke="#121314" stroke-width="2">
+            <rect x="942" y="356" width="14" height="26" fill="#ff5a4d" />
+            <rect x="150" y="104" width="22" height="8" fill="#f0a020" /><rect x="900" y="104" width="22" height="8" fill="#f0a020" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="tm-control">
+      <label for="tm-range">How full is your load?</label>
+      <input id="tm-range" type="range" min="0" max={loads.length - 1} step="1" value={startIndex} aria-valuetext={start.label} />
+      <div class="tm-ticks" aria-hidden="true">{loads.map((load) => <span>{tick(load.id)}</span>)}</div>
+      <div class="tm-ends" aria-hidden="true"><span>{loads[0].label}</span><span>{loads[loads.length - 1].label}</span></div>
+    </div>
+
+    <table>
+      <caption>Trailer load sizes</caption>
+      <thead><tr><th scope="col">Load</th><th scope="col">About how much</th></tr></thead>
+      <tbody>
+        {loads.map((load, index) => (
+          <tr class={index === startIndex ? 'is-on' : undefined}>
+            <th scope="row">{load.label}</th><td>{load.volume}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="tm-note">Every job gets a free quote. <a href={biz.tel}>Call</a> or <a href={biz.smsPhoto}>text a photo</a> to {biz.phoneDisplay}. Cleanouts and construction debris are quoted on site, based on volume and labor.</p>
+  </div>
+</div>
+
+<style>
+.tm{padding-block:clamp(28px,4vw,56px)}
+.tm-read{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px clamp(20px,3vw,40px);align-items:end}
+output{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(16px,2.5vw,32px);align-items:end}
+.tm-what{display:block;padding-bottom:.5em;align-self:end}
+.tm-what>span{display:block}
+.tm-size{font:900 clamp(4rem,10vw,8.5rem)/.82 var(--display);color:#fff;white-space:nowrap}
+.tm-volume{color:var(--on-dark);font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.3}
+.tm-read .btn{justify-self:end;align-self:center;min-height:64px;padding-inline:1.5em;font-size:1.7rem}
+.tm-stage{margin-top:clamp(-20px,-1.4vw,0px);overflow:hidden}
+svg{width:100%;height:auto}
+.tm-body{transform:translateY(calc(var(--load,.5)*7px));transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.piece{opacity:0;transform:translateY(-34px);transition:opacity .12s linear,transform .28s cubic-bezier(.3,1.25,.5,1)}
+.piece.on{opacity:1;transform:none}
+
+.tm-control{margin-top:18px}
+label{display:block;font:800 clamp(1.4rem,2vw,1.75rem)/1.1 var(--display);color:#fff;margin-bottom:6px}
+input{display:block;width:100%;height:56px;margin:0;background:transparent;cursor:grab;appearance:none;-webkit-appearance:none}
+input:active{cursor:grabbing}
+input::-webkit-slider-runnable-track{height:14px;background:var(--paper);border:2px solid #000}
+input::-moz-range-track{height:14px;background:var(--paper);border:2px solid #000}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:52px;margin-top:-21px;background:var(--red);border:3px solid #fff}
+input::-moz-range-thumb{width:30px;height:46px;background:var(--red);border:3px solid #fff;border-radius:0}
+input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* Inset by half a thumb so each tick sits under the point the thumb stops at. */
+.tm-ticks{display:flex;justify-content:space-between;padding-inline:18px;margin-top:2px}
+.tm-ticks span{width:0;display:flex;justify-content:center;white-space:nowrap;font:800 1.2rem/1 var(--display);color:var(--on-dark)}
+.tm-ends{display:none;justify-content:space-between;font-size:.95rem;color:var(--on-dark)}
+
+table{width:100%;border-collapse:collapse;margin-top:clamp(32px,4vw,56px);font-size:1rem;background:rgba(23,25,26,.86)}
+caption{text-align:left;font:800 clamp(1.5rem,2.4vw,2rem)/1.1 var(--display);color:#fff;margin-bottom:12px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-top:1px solid #4a4e4f;color:var(--on-dark)}
+thead th{font-weight:600;border-top:0}
+tbody th{font-weight:600;color:#fff;white-space:nowrap}
+tr.is-on th,tr.is-on td{background:var(--red-dark);color:#fff}
+.tm-note{margin:14px 0 0;font-size:.95rem;color:var(--on-dark)}
+.tm-note a{color:#fff}
+
+@media (max-width:760px){
+  .tm{padding-top:24px}
+  .tm-read{grid-template-columns:minmax(0,1fr)}
+  .tm-read .btn{justify-self:stretch;order:3;min-height:56px}
+  .tm-what{min-height:3em;padding-bottom:0}
+  .tm-size{font-size:clamp(3rem,14vw,4.5rem)}
+  /* Lose the tongue on phones so the bed and the pile get every pixel. */
+  .tm-stage{margin-inline:calc(var(--gutter)*-1)}
+  svg{width:116%;max-width:none;margin-left:-14%}
+  .tm-ticks{display:none}.tm-ends{display:flex}
+  th,td{padding:9px 8px;font-size:.95rem}
+}
+</style>
+
+<script>
+import { loads } from '../data/business';
+
+document.querySelectorAll<HTMLElement>('[data-trailer-meter]').forEach((meter) => {
+  const range = meter.querySelector('input')!;
+  const label = meter.querySelector('[data-label]')!;
+  const volume = meter.querySelector('[data-volume]')!;
+  const pieces = meter.querySelectorAll<SVGGElement>('[data-min]');
+  const rows = meter.querySelectorAll('tbody tr');
+
+  const render = () => {
+    const index = Number(range.value);
+    const load = loads[index];
+    label.textContent = load.label;
+    volume.textContent = load.volume;
+    range.setAttribute('aria-valuetext', load.label);
+    pieces.forEach((piece) => piece.classList.toggle('on', load.fill >= Number(piece.dataset.min)));
+    rows.forEach((row, rowIndex) => row.classList.toggle('is-on', rowIndex === index));
+    meter.style.setProperty('--load', String(load.fill));
+  };
+
+  range.addEventListener('input', render);
+  // Browsers can restore a slider position on reload, so sync once on load too.
+  render();
+});
+</script>

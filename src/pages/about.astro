@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { biz, reviews } from '../data/business';
+import { breadcrumbs } from '../data/schema';
+import loaded from '../assets/real-gabe-trailer.jpg';
+
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }];
+---
+<Base title="About HM Haulaway | Family-Owned Junk Removal Las Vegas" description={`HM Haulaway is a family-owned, licensed and insured junk removal company in Las Vegas, run by ${biz.owner}. ${biz.googleRating} on Google from ${biz.googleReviewCount} reviews.`} schema={[breadcrumbs(crumbs)]} authored>
+  <div class="on-steel plate pagehead hero">
+  <Crumbs items={crumbs} />
+  <section class="wrap intro">
+    <div>
+      <h1>{biz.tagline}</h1>
+      <p class="lede">{biz.name} is a family-owned junk removal company in Las Vegas, run by owner {biz.owner}. We are a small, young family, so your business matters to us.</p>
+      <p>Customers call us back. You can read about some of those repeat jobs, commercial and residential, in our <a href="/jobs/">job log</a>.</p>
+      <p>What isn't waste gets donated or recycled. We are licensed and insured.</p>
+    </div>
+    <div class="shot"><Image src={loaded} alt="Gabe from HM Haulaway, in a red company shirt, opening the back gate of the black junk removal trailer in a Las Vegas driveway." widths={[480,768,1024]} sizes="(min-width: 860px) 50vw, 100vw" format="webp" loading="eager" /></div>
+  </section>
+  </div>
+
+  <section class="section stance">
+    <div class="wrap">
+      <h2>Let's keep Vegas clean</h2>
+      <p class="lede">A haul that seems too cheap often ends up dumped in the desert, an alley or an empty lot. Hire someone who disposes of it the right way.</p>
+    </div>
+  </section>
+
+  <section class="section wrap says">
+    <h2>What customers say</h2>
+    <p><a href={biz.googleMaps} rel="noopener">{biz.googleRating} on Google from {biz.googleReviewCount} reviews</a></p>
+    <div class="reviews">
+      {reviews.map((review) => (
+        <blockquote>
+          <p>{review.text}</p>
+          <footer>{review.name}</footer>
+        </blockquote>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+.intro{display:grid;gap:28px;padding-block:24px 0}
+.hero .intro h1{font-size:clamp(3.5rem,9vw,7.25rem);line-height:.92;max-width:none;margin-bottom:.3em}
+.shot{order:-1;min-width:0}
+.shot :global(img){display:block;width:100%;height:auto;aspect-ratio:4 / 5;object-fit:cover;object-position:50% 70%}
+.stance.section{background:var(--red);color:#fff}
+.stance h2{font-size:clamp(3rem,10vw,8.5rem);line-height:.92}
+.stance .lede{color:#fff;margin-bottom:0;max-width:52ch}
+.reviews{margin-top:24px}
+blockquote{margin:0;padding-block:28px;border-top:3px solid var(--ink)}
+blockquote:last-child{padding-bottom:0}
+blockquote p{font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.4;margin-bottom:.5em}
+blockquote footer{font:800 1.5rem/1 var(--display);color:var(--red-dark)}
+@media (min-width:860px){
+  .intro{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:end}
+  .shot{order:0}
+  .says{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);grid-template-rows:auto 1fr;column-gap:clamp(32px,5vw,72px)}
+  .reviews{grid-column:2;grid-row:1 / span 2;margin-top:0}
+  .reviews blockquote:first-child{border-top:0;padding-top:0}
+}
+</style>

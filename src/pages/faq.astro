@@ -1,0 +1,110 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import { biz } from '../data/business';
+import { breadcrumbs, faqPage, lastUpdated } from '../data/schema';
+import garageAfter from '../assets/ai-garage-after.png';
+
+const listFormat = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' });
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'FAQ', path: '/faq/' }];
+
+// Faq renders answers as plain text, so service links sit under each group.
+const groups = [
+  {
+    heading: 'Quotes and estimates',
+    links: [['Estimate your load size', '/load-size/']],
+    faqs: [
+      { q: 'How much does junk removal cost?', a: `It depends on how much trailer space your items take and the labor involved. Call or text photos to ${biz.phoneDisplay} for a free quote. Labor, dump fees, mileage and clean-up are included.` },
+      { q: 'How do I get a quote?', a: `Text photos of what you want hauled to ${biz.phoneDisplay}. You can also call the same number.` },
+      { q: 'Does the quote change when you arrive?', a: 'If the items match the pictures you sent, no adjustments should be needed. Cleanouts and construction debris are quoted on site, based on volume and labor.' },
+      { q: 'Is the estimate free?', a: 'Yes. The estimate is free with no obligation.' },
+    ],
+  },
+  {
+    heading: 'Scheduling',
+    links: [['Service area', '/service-areas/']],
+    faqs: [
+      { q: 'Can you come the same day?', a: 'Usually, if you contact us before 10 AM. Our listing says we can often arrive within 1 to 2 hours, but that is not guaranteed.' },
+      { q: 'What are your hours?', a: `${biz.hoursText}.` },
+      { q: 'Do you work weekends?', a: 'Yes. We are open Saturday 9 AM to 7 PM and Sunday 8 AM to 7 PM.' },
+      { q: 'What areas do you serve?', a: `The whole Las Vegas Valley, including ${listFormat.format(biz.areas)}.` },
+    ],
+  },
+  {
+    heading: 'What we take',
+    links: [
+      ['Junk removal', '/services/junk-removal/'],
+      ['Hot tub removal', '/services/hot-tub-removal/'],
+      ['Shed removal', '/services/shed-removal/'],
+      ['Mattress removal', '/services/mattress-removal/'],
+      ['Appliance removal', '/services/appliance-removal/'],
+      ['Dumpster rentals', '/services/dumpster-rentals/'],
+    ],
+    faqs: [
+      { q: 'Do I have to carry things out?', a: 'No. We do the labor, and it is included in the quote.' },
+      { q: 'Do you take hot tubs, sheds, mattresses and appliances?', a: 'Yes. Text us photos of what you have and we will give you a free quote.' },
+      { q: 'Do you take hazardous materials?', a: 'Text us first and ask.' },
+      { q: 'Do you donate or recycle items?', a: 'Yes. All non-waste items are donated or recycled. If you have something in good shape, mention it when you text your photos.' },
+      { q: 'Do you rent dumpsters?', a: 'Yes. Call or text us for a dumpster rental quote.' },
+    ],
+  },
+  {
+    heading: 'Business and payment',
+    links: [['Commercial junk removal', '/services/commercial-junk-removal/'], ['About us', '/about/']],
+    faqs: [
+      { q: 'Do you handle commercial jobs and provide a Certificate of Destruction?', a: 'We take commercial jobs, and we have provided a Certificate of Destruction to a commercial customer whose gaming machines, parts and crates had to be destroyed. If you need one, ask us.' },
+      { q: 'How do I avoid illegal dumping?', a: 'Ask any hauler where your load is going. With us, dump fees are included in the quote, so your junk goes to the dump.' },
+      { q: 'Are you licensed and insured?', a: `Yes. ${biz.legalName} is licensed and insured.` },
+      { q: 'What payment methods do you accept?', a: `${listFormat.format(biz.payments)}.` },
+      { q: 'Who owns HM Haulaway?', a: `HM Haulaway is family-owned. The owner is ${biz.owner}.` },
+    ],
+  },
+];
+---
+<Base
+  title="Junk Removal FAQ Las Vegas | HM Haulaway"
+  description={`Answers about HM Haulaway junk removal in Las Vegas: free quotes by call or text, same-day service, what we take and how to pay.`}
+  schema={[breadcrumbs(crumbs), faqPage(groups.flatMap((group) => group.faqs))]}
+  dateModified={lastUpdated.iso}
+>
+  <div class="on-steel plate pagehead">
+  <Crumbs items={crumbs} />
+  <div class="wrap intro">
+    <h1>Junk removal questions, answered</h1>
+    <p class="lede">Call or text photos to {biz.phoneDisplay} for a free junk removal quote. {biz.hoursText}. Contact us before 10 AM and same-day service is usually possible. We serve the whole Las Vegas Valley, including Henderson.</p>
+    <p>Last updated {lastUpdated.label}.</p>
+  </div>
+  </div>
+  <div class="bleed"><Image src={garageAfter} alt="Illustration of an empty, swept two-car garage with its door open." widths={[640,1024,1536]} sizes="100vw" format="webp" loading="eager" /></div>
+
+  <div class="wrap groups">
+    {groups.map((group) => (
+      <section>
+        <h2>{group.heading}</h2>
+        <div>
+          <Faq faqs={group.faqs} />
+          <p class="more">Read more: {group.links.map(([name, href], index) => <>{index > 0 && ', '}<a href={href}>{name}</a></>)}</p>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <CtaBand />
+</Base>
+
+<style>
+.bleed :global(img){display:block;width:100%;height:auto;aspect-ratio:3 / 2;object-fit:cover;object-position:50% 60%}
+@media (min-width:760px){.bleed :global(img){aspect-ratio:21 / 9}}
+.intro{padding-top:clamp(24px,4vw,56px)}
+.intro p:last-child{margin-bottom:0}
+.groups{padding-bottom:var(--section)}
+.groups section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px clamp(24px,4vw,64px);padding-block:clamp(40px,6vw,72px);border-top:4px solid var(--ink)}
+.groups section:first-child{border-top:0}
+.groups h2{font-size:clamp(2.5rem,4.5vw,4rem);margin:0}
+.more{margin:20px 0 0;color:var(--muted)}
+.more a{color:var(--ink);font-weight:600}
+@media (max-width:760px){.groups section{grid-template-columns:minmax(0,1fr)}}
+</style>

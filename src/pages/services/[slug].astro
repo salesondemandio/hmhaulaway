@@ -1,0 +1,144 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Faq from '../../components/Faq.astro';
+import dumpsterImg from '../../assets/ai-dumpster.png';
+import garageAfter from '../../assets/ai-garage-after.png';
+import garageBefore from '../../assets/ai-garage-before.png';
+import haulImg from '../../assets/ai-haul.png';
+import curbReal from '../../assets/real-curb-load.jpg';
+import stairsReal from '../../assets/real-mattress-stairs.jpg';
+import loadedImg from '../../assets/real-gabe-trailer.jpg';
+import { biz, reviews, type Service } from '../../data/business';
+import { services } from '../../data/services';
+import { breadcrumbs, faqPage, service as serviceSchema } from '../../data/schema';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+const { service } = Astro.props as { service: Service };
+const path = `/services/${service.slug}/`;
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }, { name: service.name, path }];
+const related = service.related.map((slug) => services.find((other) => other.slug === slug)!);
+
+// Only services a review actually describes get one.
+const reviewerBySlug: Record<string, string> = {
+  'house-cleanouts': 'Jennifer', 'estate-cleanouts': 'Jennifer',
+  'shed-removal': 'Anthony', 'yard-waste-removal': 'Anthony',
+  'garage-cleanouts': 'Vince',
+};
+const review = reviews.find((item) => item.name === reviewerBySlug[service.slug]);
+
+const beforeAfterSlugs = ['garage-cleanouts', 'house-cleanouts', 'estate-cleanouts', 'hoarder-cleanouts', 'storage-unit-cleanouts'];
+const heroPhotos = beforeAfterSlugs.includes(service.slug)
+  ? [
+      { src: garageBefore, alt: 'Open two-car garage packed to the ceiling with boxes, mattresses, a couch and furniture.' },
+      { src: garageAfter, alt: 'Empty two-car garage with a clean concrete floor and bare walls.' },
+    ]
+  : service.slug === 'dumpster-rentals'
+    ? [{ src: dumpsterImg, alt: 'Black roll-off dumpster full of construction debris on a home driveway at sunset.' }]
+    : service.slug === 'mattress-removal'
+      ? [{ src: stairsReal, pos: '50% 22%', alt: 'Two HM Haulaway crew members in red shirts carrying a mattress down a curved staircase inside a Las Vegas home.' }]
+      : service.slug === 'furniture-removal'
+        ? [{ src: haulImg, alt: 'Two workers carrying an old couch up a ramp into a black dump trailer in a Las Vegas driveway at sunset.' }]
+        : [{ src: curbReal, alt: 'An HM Haulaway crew member in a red shirt carrying a broken shelf down a Las Vegas driveway to the trailer, with a mattress already loaded.' }];
+---
+<Base title={service.metaTitle} description={service.metaDescription} schema={[breadcrumbs(crumbs), serviceSchema(service.name, service.answer, path), faqPage(service.faqs)]}>
+  <div class="pagehead plate on-steel">
+    <Crumbs items={crumbs} />
+    <section class="wrap hero">
+      <h1>{service.name} in Las Vegas</h1>
+      <p class="lede">{service.answer}</p>
+      <div class="btn-row">
+        <a class="btn btn-red" href={biz.smsPhoto}>Text a photo</a>
+        <a class="btn btn-line" href={biz.tel}>Call {biz.phoneDisplay}</a>
+      </div>
+    </section>
+    <div class="hero-band">
+      {heroPhotos.map((photo) => <Image src={photo.src} alt={photo.alt} style={photo.pos ? `object-position:${photo.pos}` : undefined} widths={heroPhotos.length > 1 ? [480, 768, 1024] : [768, 1280, 1536]} sizes={heroPhotos.length > 1 ? '(max-width: 480px) 100vw, 50vw' : '100vw'} loading="eager" />)}
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2>What this usually covers</h2>
+        <ul class="rules">{service.includes.map((item) => <li>{item}</li>)}</ul>
+      </div>
+      <div>
+        <h2>What to photograph</h2>
+        <ol class="rules tips">{service.photoTips.map((tip) => <li>{tip}</li>)}</ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section concrete">
+    <div class="wrap price">
+      <div>
+        <h2>Get a free quote</h2>
+        <p class="lede">{service.priceNote}</p>
+        <p class="btn-row"><a class="btn btn-red" href={biz.tel}>Call {biz.phoneDisplay}</a><a class="btn btn-line" href={biz.smsPhoto}>Text a photo</a></p>
+        <p><a href="/load-size/">Estimate your load size</a></p>
+      </div>
+      <Image class="price-photo" src={loadedImg} alt="Gabe from HM Haulaway, in a red company shirt, opening the back gate of the black junk removal trailer in a Las Vegas driveway." widths={[400, 800]} sizes="(max-width: 860px) 100vw, 560px" />
+    </div>
+  </section>
+
+  {review && (
+    <figure class="section on-steel quote">
+      <div class="wrap">
+        <blockquote>{review.text}</blockquote>
+        <figcaption>{review.name}, HM Haulaway customer</figcaption>
+      </div>
+    </figure>
+  )}
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="long">Questions about {service.name.toLowerCase()}</h2>
+      <Faq faqs={service.faqs} />
+    </div>
+  </section>
+
+  <section class="section concrete">
+    <div class="wrap">
+      <h2>Related services</h2>
+      <ul class="related">{related.map((other) => <li><a href={`/services/${other.slug}/`}>{other.name}</a></li>)}</ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+.hero{padding-block:clamp(24px,4vw,48px) clamp(16px,3vw,32px)}
+.hero .lede{margin-bottom:1.5em}
+h2{overflow-wrap:break-word}
+.hero-band{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.hero-band :global(img){display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.hero-band :global(img:only-child){aspect-ratio:16/7;object-position:50% 40%}
+.concrete{background:var(--paper)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,80px)}
+.rules{list-style:none;margin:0;padding:0;border-bottom:2px solid var(--ink)}
+.rules li{border-top:2px solid var(--ink);padding-block:14px;font-size:1.125rem;font-weight:600;line-height:1.4}
+.tips{counter-reset:tip}
+.tips li{counter-increment:tip;display:grid;grid-template-columns:2.25rem minmax(0,1fr);gap:8px}
+.tips li::before{content:counter(tip);font:900 1.9rem/1 var(--display);color:var(--red-dark)}
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+.price-photo{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 60%}
+.quote{margin:0}
+.quote blockquote{margin:0 0 .8em;max-width:32em;font:800 clamp(1.75rem,3.6vw,3rem)/1.12 var(--display);color:#fff}
+.quote figcaption{color:var(--on-dark-muted);font-weight:600}
+.related{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 clamp(24px,4vw,48px)}
+.related li{border-top:2px solid var(--ink);padding-block:14px}
+.related a{font:800 clamp(1.5rem,2.4vw,1.9rem)/1.1 var(--display);text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:.16em}
+@media (max-width:860px){
+  .split,.price{grid-template-columns:minmax(0,1fr)}
+  .hero-band :global(img:only-child){aspect-ratio:3/2}
+  .price-photo{aspect-ratio:3/2}
+}
+@media (max-width:480px){.hero-band{grid-auto-flow:row}}
+</style>

@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { Image } from 'astro:assets';
+import heroImg from '../../assets/real-curb-load.jpg';
+import { biz } from '../../data/business';
+import { services } from '../../data/services';
+import { breadcrumbs, servicesOverview } from '../../data/schema';
+
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }];
+const groups: [string, string[]][] = [
+  ['Single items', ['junk-removal', 'furniture-removal', 'appliance-removal', 'mattress-removal', 'hot-tub-removal', 'carpet-removal', 'yard-waste-removal']],
+  ['Cleanouts', ['garage-cleanouts', 'house-cleanouts', 'estate-cleanouts', 'hoarder-cleanouts', 'apartment-cleanouts', 'storage-unit-cleanouts', 'eviction-cleanouts']],
+  ['Demo and debris', ['shed-removal', 'light-demolition', 'construction-debris-removal']],
+  ['Commercial and dumpsters', ['commercial-junk-removal', 'dumpster-rentals']],
+];
+---
+<Base title="Junk Removal and Haul Away Services Las Vegas | HM Haulaway" description="Junk removal, cleanouts, demolition, commercial hauling and dumpster rental across Las Vegas and Henderson. Text a photo for a free, no-obligation estimate." schema={[breadcrumbs(crumbs), servicesOverview()]}>
+  <div class="pagehead plate on-steel">
+  <Crumbs items={crumbs} />
+  <section class="wrap hero">
+    <div>
+    <h1>Junk removal and cleanout services in Las Vegas</h1>
+    <p class="lede">HM Haulaway is a junk removal and haul away service that clears out homes and businesses, takes down small structures and rents dumpsters across Las Vegas, Henderson and the rest of the valley. Most jobs are quoted by trailer space, with an on-site estimate for cleanouts and debris. Call or text a photo for a free quote with no obligation.</p>
+    <div class="btn-row"><a class="btn btn-red" href={biz.smsPhoto}>Text a photo</a></div>
+    </div>
+  </section>
+  <Image class="hero-band" src={heroImg} alt="An HM Haulaway crew member in a red shirt carrying a broken shelf down a Las Vegas driveway to the trailer, with a mattress already loaded." widths={[768, 1280, 1536]} sizes="100vw" loading="eager" fetchpriority="high" />
+  </div>
+  {groups.map(([heading, slugs], index) => (
+    <section class:list={['section', { 'on-steel': index % 2 }]}>
+      <div class="wrap group">
+        <h2>{heading}</h2>
+        <ul>
+          {slugs.map((slug) => {
+            const service = services.find((item) => item.slug === slug)!;
+            return <li><a href={`/services/${slug}/`}>{service.name}</a><span>{service.short}</span></li>;
+          })}
+        </ul>
+      </div>
+    </section>
+  ))}
+  <CtaBand />
+</Base>
+
+<style>
+.hero{padding-block:clamp(24px,4vw,48px) clamp(16px,3vw,32px)}
+.hero .lede{margin-bottom:1.5em}
+.hero-band{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;object-position:50% 45%}
+.group{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px clamp(24px,5vw,64px);align-items:start}
+.group ul{list-style:none;margin:0;padding:0;border-bottom:2px solid currentColor}
+.group li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px 24px;align-items:baseline;border-top:2px solid currentColor;padding-block:16px}
+.group a{font:800 clamp(1.5rem,2.4vw,1.9rem)/1.1 var(--display);text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:.16em}
+.group span{color:var(--muted)}
+.on-steel .group span{color:var(--on-dark-muted)}
+@media (max-width:860px){
+  .hero-band{aspect-ratio:3/2;object-position:55% 50%}
+  .group{grid-template-columns:minmax(0,1fr)}
+  .group li{grid-template-columns:minmax(0,1fr)}
+}
+</style>

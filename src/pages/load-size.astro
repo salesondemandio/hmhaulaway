@@ -1,0 +1,113 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import TrailerMeter from '../components/TrailerMeter.astro';
+import { biz } from '../data/business';
+import { breadcrumbs, faqPage, lastUpdated } from '../data/schema';
+import loaded from '../assets/ai-loaded.png';
+
+const payments = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' }).format(biz.payments);
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Estimate your load size', path: '/load-size/' }];
+const faqs = [
+  { q: 'How big is a full trailer?', a: 'A full dump trailer is about 15 cubic yards, or about 8 large items.' },
+  { q: 'How much does half a trailer hold?', a: 'A 1/2 load is about 7.5 cubic yards, or about 4 large items.' },
+  { q: 'Is the quote free?', a: 'Yes. The quote is free with no obligation.' },
+  { q: 'Does the quote change when you arrive?', a: 'If the items match the pictures you sent, no adjustments should be needed. Send photos of everything you want gone.' },
+  { q: 'Do you come to Henderson?', a: 'Yes. We serve the whole valley, including Henderson. Send your zip code with your photos.' },
+];
+---
+<Base
+  title="Estimate Your Junk Load Size | HM Haulaway Las Vegas"
+  description="See how much of our dump trailer your junk will fill, from a single item to a full 15 cubic yard load. Call or text a photo for a free quote."
+  schema={[breadcrumbs(crumbs), faqPage(faqs)]}
+  dateModified={lastUpdated.iso}
+  authored
+>
+  <div class="on-steel plate pagehead">
+  <Crumbs items={crumbs} />
+  <div class="wrap intro">
+    <h1>Estimate your load size</h1>
+    <p class="lede">Slide the trailer to see how much space your junk will take, from a single item to a full dump trailer of about 15 cubic yards. Then call or text a photo for a free quote. Labor, dump fees, mileage and clean-up are included.</p>
+    <p>Last updated {lastUpdated.label}. From {biz.owner}, owner of HM Haulaway.</p>
+  </div>
+  </div>
+  <div class="bleed"><Image src={loaded} alt="A black dump trailer loaded with a mattress, a chair and scrap at sunset." widths={[640,1024,1536]} sizes="100vw" format="webp" loading="eager" /></div>
+
+  <TrailerMeter />
+
+  <div class="wrap qa">
+    <section>
+      <h2>What fits in each load?</h2>
+      <div>
+        <p>These are rough guides. Your own load may fill more or less of the trailer.</p>
+        <ul>
+          <li>One small item or a small load: minimum</li>
+          <li>One large item, such as a couch: 1/8 load</li>
+          <li>Two large items, such as a couch and a fridge: 1/4 load</li>
+          <li>Four large items, about 7.5 cubic yards: 1/2 load</li>
+          <li>Six large items, about 11 cubic yards: 3/4 load</li>
+          <li>Eight large items, about 15 cubic yards: full trailer</li>
+        </ul>
+      </div>
+    </section>
+    <section>
+      <h2>What is included in the quote?</h2>
+      <div>
+        <ul><li>Labor</li><li>Dump fees</li><li>Mileage</li><li>Clean-up</li></ul>
+      </div>
+    </section>
+    <section>
+      <h2>Why does load size matter?</h2>
+      <div>
+        <p>Because trailer space is what a load uses up. One of our jobs was a whole load of cardboard. It is lightweight, but it adds up fast and takes more trailer space than you would think.</p>
+      </div>
+    </section>
+    <section>
+      <h2>How do I get a quote?</h2>
+      <div>
+        <p><a href={biz.tel}>Call {biz.phoneDisplay}</a> or <a href={biz.smsPhoto}>text photos</a> of what you want hauled. If the items match the pictures, no adjustments should be needed.</p>
+      </div>
+    </section>
+    <section>
+      <h2>What gets quoted on site?</h2>
+      <div>
+        <p>Cleanouts and construction debris are quoted on site, based on volume and labor. See <a href="/services/garage-cleanouts/">garage cleanouts</a> for an example.</p>
+      </div>
+    </section>
+    <section>
+      <h2>Rather load it yourself?</h2>
+      <div>
+        <p>We rent driveway-safe dumpsters. <a href={biz.tel}>Call</a> or <a href={biz.sms}>text us</a> for a quote, or read more about <a href="/services/dumpster-rentals/">dumpster rentals</a>.</p>
+      </div>
+    </section>
+    <section>
+      <h2>How can I pay?</h2>
+      <div>
+        <p>We accept {payments}.</p>
+      </div>
+    </section>
+    <section>
+      <h2>Common questions</h2>
+      <div><Faq faqs={faqs} /></div>
+    </section>
+  </div>
+
+  <CtaBand />
+</Base>
+
+<style>
+.bleed :global(img){display:block;width:100%;height:auto;aspect-ratio:3 / 2;object-fit:cover;object-position:50% 58%}
+@media (min-width:760px){.bleed :global(img){aspect-ratio:21 / 9}}
+.intro{padding-top:clamp(24px,4vw,56px)}
+.intro p:last-child{margin-bottom:0}
+.qa{padding-block:var(--section)}
+.qa section{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px clamp(24px,4vw,64px);padding-block:clamp(32px,5vw,64px);border-top:4px solid var(--ink)}
+.qa h2{font-size:clamp(2.25rem,4vw,3.5rem);margin:0}
+.qa section p:last-child,.qa ul{margin-bottom:0}
+.qa ul{list-style:none;padding:0}
+.qa li{padding-block:12px;border-top:1px solid var(--line);font-weight:600}
+@media (max-width:760px){.qa section{grid-template-columns:minmax(0,1fr)}}
+</style>

@@ -1,0 +1,89 @@
+---
+import '@fontsource/big-shoulders-display/latin-800';
+import '@fontsource/big-shoulders-display/latin-900';
+import '@fontsource-variable/instrument-sans';
+import '../styles/global.css';
+import { Image, getImage } from 'astro:assets';
+import wordmark from '../assets/wordmark.png';
+import plateTexture from '../assets/diamond-plate.png';
+import { biz } from '../data/business';
+import { pageGraph } from '../data/schema';
+interface Props { title: string; description: string; schema?: object[]; ogImage?: string; dateModified?: string; authored?: boolean }
+const { title, description, schema = [], dateModified, authored } = Astro.props;
+// Preview deployments stay out of search and out of the client's GA until launch (PUBLIC_LIVE=true).
+const live = import.meta.env.PUBLIC_LIVE === 'true';
+const canonical = new URL(Astro.url.pathname, biz.url).href;
+const nav = [['Services','/services/'],['Dumpsters','/services/dumpster-rentals/'],['Load size','/load-size/'],['Jobs','/jobs/'],['Service area','/service-areas/'],['FAQ','/faq/'],['About','/about/'],['Contact','/contact/']];
+const plate = await getImage({ src: plateTexture, width: 800, format: 'webp', quality: 70 });
+const jsonld = pageGraph({ path: Astro.url.pathname, title, description, nodes: schema, dateModified, authored });
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{title}</title><meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{!live && <meta name="robots" content="noindex,nofollow" />}
+<link rel="icon" href="/favicon.png" /><meta name="theme-color" content="#0e0f10" />
+<meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={description} />
+<meta property="og:url" content={live ? canonical : new URL(Astro.url.pathname, biz.previewUrl).href} /><meta property="og:site_name" content={biz.name} /><meta property="og:image" content={`${live ? biz.url : biz.previewUrl}/og-trailer.jpg`} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+{live && <script async src={`https://www.googletagmanager.com/gtag/js?id=${biz.gaId}`}></script>}
+{live && <script is:inline define:vars={{ id: biz.gaId }}>window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',id);</script>}
+<slot name="head" />
+</head>
+<body style={`--plate-img:url(${plate.src})`}>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd on-steel">
+  <div class="wrap hd-in">
+    <a href="/" class="brand" aria-label={`${biz.name} home`}>
+      <Image src={wordmark} alt="HM Haulaway" width={230} class="wm" loading="eager" />
+    </a>
+    <nav aria-label="Main" class="nav">{nav.map(([n,h]) => <a href={h} aria-current={Astro.url.pathname===h?'page':undefined}>{n}</a>)}</nav>
+    <a class="hd-tel" href={biz.tel}>{biz.phoneDisplay}</a>
+    <details class="menu"><summary>Menu</summary><nav aria-label="Mobile">{nav.map(([n,h]) => <a href={h}>{n}</a>)}</nav></details>
+  </div>
+</header>
+<main id="main"><slot /></main>
+<footer class="ft on-steel">
+  <div class="wrap ft-grid">
+    <div>
+      <p class="ft-name">{biz.legalName}</p>
+      <p>{biz.tagline}. Family-owned junk removal across the Las Vegas Valley.</p>
+    </div>
+    <div>
+      <p><a href={biz.tel}>{biz.phoneDisplay}</a><br /><a href={`mailto:${biz.email}`}>{biz.email}</a><br />Las Vegas, Nevada<br />{biz.hoursText}</p>
+    </div>
+    <div>
+      <p><a href={biz.instagram} rel="me noopener">Instagram</a><br /><a href={biz.googleMaps} rel="noopener">Google reviews</a><br /><a href={biz.nextdoor} rel="noopener">Nextdoor</a></p>
+    </div>
+    <div>
+      <p>We accept {biz.payments.join(', ')}.</p>
+    </div>
+  </div>
+</footer>
+<div class="stick" aria-label="Quick contact">
+  <a class="btn btn-red" href={biz.smsPhoto}>Text a photo</a><a class="btn stick-call" href={biz.tel}>Call</a>
+</div>
+<style>
+.hd{position:sticky;top:0;z-index:50;border-bottom:3px solid var(--red)}.hd-in{display:flex;align-items:center;gap:24px;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 1.85rem/1 var(--display);margin-right:auto;white-space:nowrap;color:#fff}
+.wm{width:clamp(170px,17vw,230px);height:auto;filter:invert(1) grayscale(1) contrast(5);mix-blend-mode:screen;margin-block:-22px}
+.nav{display:flex;gap:18px;font-weight:600;font-size:.97rem}.nav a{text-decoration:none;color:var(--on-dark)}.nav a:hover,.nav a[aria-current]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.hd-tel{font:900 1.5rem/1 var(--display);color:#fff;text-decoration:none;white-space:nowrap}
+.menu{display:none;position:relative}.menu summary{cursor:pointer;font:800 1.3rem/1 var(--display);list-style:none;padding:12px 4px}.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:absolute;right:0;top:100%;background:var(--steel);display:grid;min-width:210px;padding:8px 16px 16px;border:1px solid #3a3d3e}.menu a{padding:10px 0;color:#fff;text-decoration:none;font-weight:600}
+.ft{padding-block:56px 48px;border-top:3px solid var(--red)}.ft-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px;font-size:.95rem}.ft-badge{width:132px;height:132px;margin:0 0 14px -8px}.ft-name{font:900 1.6rem/1 var(--display);color:#fff!important}.ft a{color:#fff}
+.stick{display:none}
+@media (max-width:980px){.nav,.hd-tel{display:none}.menu{display:block}.ft{padding-bottom:110px}.ft-grid{grid-template-columns:1fr 1fr}.ft-grid>:first-child{grid-column:1/-1}
+.stick{position:fixed;display:grid;grid-template-columns:2fr 1fr;left:0;right:0;bottom:0;z-index:60;background:var(--steel);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:8px}.stick-call{background:var(--paper-2);color:var(--ink)}}
+@media (max-width:520px){.ft-grid{grid-template-columns:1fr}}
+</style>
+<script>
+// Call and text clicks are this site's conversions; report them to GA when it is loaded.
+document.addEventListener('click',(e)=>{const a=(e.target as Element).closest?.('a[href^="tel:"],a[href^="sms:"]') as HTMLAnchorElement|null;
+if(a&&(window as any).gtag)(window as any).gtag('event',a.href.startsWith('sms')?'text_click':'call_click',{page_location:location.href});});
+</script>
+</body>
+</html>

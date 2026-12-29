@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import GoogleProfile from '../components/GoogleProfile.astro';
+import { biz } from '../data/business';
+import { breadcrumbs } from '../data/schema';
+import garageBefore from '../assets/ai-garage-before.png';
+
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }];
+---
+<Base title="Contact HM Haulaway | Text 702-420-4488 for a Free Estimate" description={`Text photos of what needs to go to ${biz.phoneDisplay} for a free junk removal estimate in Las Vegas. ${biz.hoursText}.`} schema={[breadcrumbs(crumbs)]}>
+  <div class="on-steel plate pagehead">
+    <Crumbs items={crumbs} />
+    <section class="wrap intro">
+      <h1>Call or text for a free quote</h1>
+      <a class="number" href={biz.smsPhoto}>{biz.phoneDisplay}</a>
+      <p class="lede">On a computer? Pick up your phone and text this number.</p>
+      <div class="btn-row">
+        <a class="btn btn-red" href={biz.smsPhoto}>Text a photo</a>
+        <a class="btn btn-line" href={biz.tel}>Call {biz.phoneDisplay}</a>
+      </div>
+      <p class="email">Or email <a href={`mailto:${biz.email}`}>{biz.email}</a></p>
+    </section>
+  </div>
+  <div class="bleed"><Image src={garageBefore} alt="Illustration of an open garage packed with boxes, mattresses, a couch and furniture." widths={[640,1024,1536]} sizes="100vw" format="webp" loading="eager" /></div>
+
+  <section class="wrap details">
+    <div>
+      <h2>What to send</h2>
+      <ul>
+        <li>Photos of everything going</li>
+        <li>Your zip code</li>
+        <li>When you need it gone</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Hours</h2>
+      <p>{biz.hoursText}</p>
+      <h2>Payments</h2>
+      <p>We accept {biz.payments.join(', ')}.</p>
+    </div>
+  </section>
+
+  <GoogleProfile />
+</Base>
+
+<style>
+.bleed :global(img){display:block;width:100%;height:auto;aspect-ratio:3 / 2;object-fit:cover;object-position:50% 75%}
+@media (min-width:760px){.bleed :global(img){aspect-ratio:21 / 9}}
+.intro{padding-block:clamp(24px,4vw,48px) 0}
+.pagehead .intro h1{font-size:clamp(2rem,4.5vw,3.5rem);max-width:none;margin-bottom:.2em}
+/* Sized off the viewport so all twelve characters hold one line down to 320px. */
+.number{display:block;width:fit-content;font:900 min(15vw,11.75rem)/.95 var(--display);white-space:nowrap;text-decoration:none;margin-bottom:.12em}
+.number:hover{text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:10px}
+.intro .btn-red{min-height:64px;padding-inline:1.5em;font-size:1.75rem}
+.intro .btn-line{min-height:64px}
+.email{margin:20px 0 0;overflow-wrap:anywhere}
+.details{display:grid;gap:40px;padding-block:var(--section)}
+.details h2{font-size:clamp(2.25rem,5vw,4rem)}
+.details ul{margin:0;padding:0;list-style:none;font-size:clamp(1.25rem,2vw,1.6rem)}
+.details li{padding-block:.5em;border-top:3px solid var(--ink)}
+.details p+h2{margin-top:1.1em}
+@media (min-width:760px){.details{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px}}
+</style>

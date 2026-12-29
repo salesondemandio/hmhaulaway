@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import InstagramFeed from '../components/InstagramFeed.astro';
+import { biz, jobs } from '../data/business';
+import { breadcrumbs } from '../data/schema';
+import haul from '../assets/real-mattress-stairs.jpg';
+import garageBefore from '../assets/ai-garage-before.png';
+import garageAfter from '../assets/ai-garage-after.png';
+
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Jobs', path: '/jobs/' }];
+const sourceLinks: Record<string, string> = { Instagram: biz.instagram, Nextdoor: biz.nextdoor };
+---
+<Base title="Recent Junk Removal Jobs in Las Vegas | HM Haulaway" description="A written log of recent HM Haulaway jobs around the Las Vegas Valley, from gaming machine destruction to garage and backyard cleanouts." schema={[breadcrumbs(crumbs)]}>
+  <div class="on-steel plate pagehead">
+    <Crumbs items={crumbs} />
+    <section class="wrap intro">
+      <h1>Recent jobs around the valley</h1>
+      <p class="lede">Real jobs, written up from our Instagram and Nextdoor posts.</p>
+    </section>
+  </div>
+  <div class="bleed"><Image src={haul} alt="Two HM Haulaway crew members in red shirts carrying a mattress down a curved staircase inside a Las Vegas home." widths={[640,1024,1536]} sizes="100vw" format="webp" loading="eager" /></div>
+
+  <section class="wrap log-wrap" aria-label="Job log">
+    <ol class="log">
+      {jobs.map((job) => (
+        <li class="job">
+          <h2>{job.title}</h2>
+          <p class="job-meta">{job.place}. From <a href={sourceLinks[job.source]} rel="noopener">{job.source}</a>.</p>
+          <p>{job.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="wrap pair">
+    <Image src={garageBefore} alt="Illustration of an open garage packed with boxes, mattresses, a couch and furniture." widths={[480,768,1200]} sizes="(min-width: 760px) 50vw, 100vw" format="webp" />
+    <Image src={garageAfter} alt="Illustration of an empty, swept two-car garage with its door open." widths={[480,768,1200]} sizes="(min-width: 760px) 50vw, 100vw" format="webp" />
+  </div>
+
+  <section class="section on-steel">
+    <div class="wrap feed">
+      <div class="feed-head">
+        <h2>Newer jobs land on Instagram</h2>
+        <div>
+          <p>This is the live feed from our profile.</p>
+          <p><a class="btn btn-line" href={biz.instagram} rel="noopener">Follow @hmhaulawayservices</a></p>
+        </div>
+      </div>
+      <div class="feed-in"><InstagramFeed /></div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+.bleed :global(img){display:block;width:100%;height:auto;aspect-ratio:3 / 2;object-fit:cover;object-position:50% 28%}
+@media (min-width:760px){.bleed :global(img){aspect-ratio:21 / 9}}
+.intro{padding-block:clamp(24px,4vw,48px) 0}
+.log-wrap{padding-block:clamp(32px,5vw,64px) var(--section)}
+.log{list-style:none;margin:0;padding:0;counter-reset:job}
+.job{padding-block:clamp(32px,5vw,72px);border-top:3px solid var(--ink)}
+.job:first-child{border-top:0;padding-top:0}
+.job h2{font-size:clamp(2.25rem,5vw,4rem);margin-bottom:.3em}
+/* The log's running number, as in a printed job sheet. */
+.job h2::before{counter-increment:job;content:counter(job,decimal-leading-zero);display:block;margin-bottom:.15em;color:var(--red-dark);font-size:.6em}
+.job-meta{color:var(--muted);font-size:.95rem;margin-bottom:.8em}
+.job p:last-child{margin-bottom:0;font-size:clamp(1.0625rem,1.5vw,1.2rem)}
+.pair{display:grid;gap:12px;padding-bottom:var(--section)}
+.pair :global(img){display:block;width:100%;height:auto;aspect-ratio:3 / 2;object-fit:cover;object-position:50% 38%}
+.feed{display:grid;gap:clamp(24px,4vw,48px)}
+.feed-head h2{margin-bottom:.4em}
+.feed-head p:last-child{margin-bottom:0}
+.feed-in{min-width:0}
+@media (min-width:760px){
+  .job{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 clamp(32px,5vw,72px)}
+  .job h2,.job-meta{grid-column:1}
+  .job p:last-child{grid-column:2;grid-row:1 / span 2;align-self:end}
+  .pair{grid-template-columns:1fr 1fr}
+  .feed{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px)}
+  .feed-in{min-height:640px}
+}
+</style>

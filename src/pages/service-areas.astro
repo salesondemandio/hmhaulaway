@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import GoogleProfile from '../components/GoogleProfile.astro';
+import { biz, jobs } from '../data/business';
+import { breadcrumbs } from '../data/schema';
+import hero from '../assets/real-trailer-driveway.jpg';
+
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Service area', path: '/service-areas/' }];
+const nearbyJobs = jobs.filter((job) => job.place.includes('Red Rock') || job.place === 'Town Square');
+---
+<Base
+  title="Junk Removal Near Me: Las Vegas and Henderson | HM Haulaway"
+  description="Junk removal across the Las Vegas Valley, including Henderson, Summerlin, North Las Vegas, Spring Valley, Enterprise and Boulder City. Text your zip code."
+  schema={[breadcrumbs(crumbs)]}
+>
+  <div class="on-steel plate pagehead">
+  <Crumbs items={crumbs} />
+  <div class="wrap intro">
+    <h1>Junk removal in Las Vegas, Henderson and across the valley</h1>
+    <p class="lede">Looking for junk removal near you? HM Haulaway serves the whole Las Vegas Valley, from Summerlin and Centennial Hills to Henderson and Boulder City. Call or text a photo for the same free quote wherever you are. We are open 7 days, 7 AM to 7 PM.</p>
+  </div>
+  </div>
+  <div class="bleed"><Image src={hero} alt="A black HM Haulaway junk removal dump trailer, with the logo and phone number on the side, parked in the driveway of a Las Vegas home under palm trees." widths={[640,1024,1536]} sizes="100vw" format="webp" loading="eager" /></div>
+
+  <div class="wrap places">
+    <div>
+      <h2>Which areas do you serve?</h2>
+      <ul>{biz.areas.map((area) => <li>{area}</li>)}</ul>
+      <p class="zip">Not sure if we reach you? <a href={biz.sms}>Text your zip code.</a></p>
+    </div>
+    <div class="map"><GoogleProfile /></div>
+  </div>
+
+  <div class="wrap jobs">
+    <h2>What jobs have you done around the valley?</h2>
+    {nearbyJobs.map((job) => (
+      <article>
+        <h3>{job.place}</h3>
+        <p><strong>{job.title}.</strong> {job.text}</p>
+      </article>
+    ))}
+    <p><a href="/jobs/">See more real jobs</a></p>
+  </div>
+
+  <CtaBand />
+</Base>
+
+<style>
+.bleed :global(img){display:block;width:100%;height:auto;aspect-ratio:3 / 2;object-fit:cover;object-position:50% 38%}
+@media (min-width:760px){.bleed :global(img){aspect-ratio:21 / 9}}
+.intro{padding-top:clamp(24px,4vw,56px)}
+.intro p:last-child{margin-bottom:0}
+.places{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(24px,4vw,64px);padding-block:var(--section)}
+.places ul{list-style:none;margin:0 0 24px;padding:0;font:900 clamp(2rem,3.6vw,3.25rem)/1.05 var(--display)}
+.places li{padding-block:.18em;border-top:2px solid var(--ink)}
+.places li:last-child{border-bottom:2px solid var(--ink)}
+.zip{font-size:1.15rem;font-weight:600;margin:0}
+/* Map fills its column whatever the list height; GoogleProfile's own 420px is the floor. */
+.map{position:relative;min-height:420px}
+.map :global(iframe){position:absolute;inset:0;height:100%}
+.jobs{padding-bottom:var(--section)}
+.jobs article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px clamp(24px,4vw,64px);border-top:4px solid var(--ink);padding-block:clamp(24px,3vw,40px)}
+.jobs h3{font-size:clamp(1.75rem,3vw,2.5rem);margin:0}
+.jobs article p{margin:0}
+@media (max-width:760px){.places,.jobs article{grid-template-columns:minmax(0,1fr)}}
+</style>

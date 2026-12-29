@@ -1,0 +1,236 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import InstagramFeed from '../components/InstagramFeed.astro';
+import GoogleProfile from '../components/GoogleProfile.astro';
+import CtaBand from '../components/CtaBand.astro';
+import TrailerMeter from '../components/TrailerMeter.astro';
+import Faq from '../components/Faq.astro';
+import { biz, reviews } from '../data/business';
+import { services } from '../data/services';
+import { faqPage } from '../data/schema';
+import before from '../assets/ai-garage-before.png';
+import after from '../assets/ai-garage-after.png';
+import haul from '../assets/ai-haul.png';
+import loaded from '../assets/ai-loaded.png';
+import dumpster from '../assets/ai-dumpster.png';
+import trailerReal from '../assets/real-trailer-driveway.jpg';
+import stairsReal from '../assets/real-mattress-stairs.jpg';
+import transfer from '../assets/ig-transfer-station.jpg';
+
+const faqs = [
+  { q: 'How much does junk removal cost in Las Vegas?', a: `It depends on how much trailer space your items take and the labor involved. Call or text photos to ${biz.phoneDisplay} for a free quote. Labor, dump fees, mileage and clean-up are included.` },
+  { q: 'Who offers same day junk removal in Las Vegas?', a: `HM Haulaway does. Family-owned and open 7 days a week, we can usually come the same day when you contact us before 10 AM. Call or text photos to ${biz.phoneDisplay} with your zip code. We serve the whole Las Vegas Valley, including Henderson.` },
+  { q: 'Who can haul away a washer and dryer in Las Vegas?', a: `HM Haulaway removes washers, dryers, fridges and other appliances across the Las Vegas Valley. We do the lifting and loading. Text a photo to ${biz.phoneDisplay} and tell us if the appliance is still hooked up, and we will send a free quote.` },
+  { q: 'How do I schedule a junk removal pickup?', a: `Call or text ${biz.phoneDisplay}. Send photos of everything going, your zip code and when you need it gone. We send a free quote, and if you reach us before 10 AM, same-day pickup is usually possible.` },
+  { q: 'What can you take during a cleanout?', a: 'Furniture, mattresses, appliances, carpet, yard waste, boxes, bagged trash and construction debris, from a single room to a whole house, garage or storage unit. Items that are not waste get donated or recycled. For anything hazardous, text us first and ask.' },
+  { q: 'How do estimates work?', a: `Text photos of what needs to go to ${biz.phoneDisplay} and include your zip code. You can also just call. The quote is free with no obligation, and if the items match your pictures, it should not change.` },
+];
+---
+<Base
+  title="Junk Removal Las Vegas | Same-Day Haul Away | HM Haulaway"
+  description={`Family-owned Las Vegas junk removal and dumpster rental. Call or text a photo for a free quote. Same-day if you reach us by 10 AM.`}
+  schema={[faqPage(faqs)]}
+>
+  <section class="hero">
+    <Image class="hero-img" src={trailerReal} alt="A black HM Haulaway junk removal dump trailer, with the logo and phone number on the side, parked in the driveway of a Las Vegas home under palm trees." widths={[768, 1280, 1536]} sizes="100vw" width={1536} loading="eager" fetchpriority="high" />
+    <div class="wrap hero-in">
+      <p class="hero-kick">Serving the whole Las Vegas Valley</p>
+      <h1>Las Vegas junk removal done right</h1>
+      <p class="lede">Junk removal and haul away for Las Vegas and Henderson. Call or text a photo of what needs to go for a free quote. Same-day when you reach us before 10 AM.</p>
+      <div class="btn-row">
+        <a class="btn btn-red" href={biz.tel}>Call for a free quote</a>
+        <a class="btn btn-line" href={biz.smsPhoto}>Text a photo</a>
+      </div>
+      <p class="hero-proof"><a href={biz.googleMaps} rel="noopener">★ {biz.googleRating} on Google from {biz.googleReviewCount} reviews</a> <span>Family owned</span> <span>Licensed and insured</span></p>
+    </div>
+  </section>
+
+  <section class="ba">
+    <figure><Image src={before} alt="A two-car garage packed to the ceiling with a couch, mattresses, boxes and furniture." widths={[640, 1024]} sizes="(min-width:760px) 50vw, 100vw" width={1024} /><span>Before</span></figure>
+    <figure><Image src={after} alt="A completely empty, clean two-car garage with the door rolled up." widths={[640, 1024]} sizes="(min-width:760px) 50vw, 100vw" width={1024} /><span class="red">After</span></figure>
+  </section>
+
+  <section class="section statement">
+    <div class="wrap">
+      <h2>We make junk disappear</h2>
+      <div class="steps-wrap">
+        <p class="lede">Giving you your space back takes three steps.</p>
+        <ol class="steps">
+          <li><h3>Text us photos</h3><p>Send pictures of what needs to go to <a href={biz.smsPhoto}>{biz.phoneDisplay}</a>, with your zip code.</p></li>
+          <li><h3>Get a free quote</h3><p>We look at how much trailer space it will take and send you a quote. It is free, with no obligation.</p></li>
+          <li><h3>We haul it and clean up</h3><p>If the items match your pictures, the quote holds. We take it away and clean up after.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="price on-steel">
+    <div class="wrap answer">
+      <h2>How much does junk removal cost in Las Vegas?</h2>
+      <div>
+        <p class="lede">Slide the trailer to see how much space your junk takes. Every job gets a free quote based on that space and the labor involved. Labor, dump fees, mileage and clean-up are included. Call or text a photo and we will tell you what to expect.</p>
+        <p><a href="/load-size/">Estimate your load size</a></p>
+      </div>
+    </div>
+    <TrailerMeter />
+  </section>
+
+  <section class="split">
+    <Image src={stairsReal} alt="Two HM Haulaway crew members in red shirts carrying a mattress down a curved staircase inside a Las Vegas home." widths={[640, 1024]} sizes="(min-width:900px) 50vw, 100vw" width={1024} />
+    <div class="services">
+      <h2>What we haul away</h2>
+      <ul>{services.map((item) => <li><a href={`/services/${item.slug}/`}>{item.name}</a></li>)}</ul>
+      <p class="ask">Not listed? <a href={biz.sms}>Please ask.</a></p>
+    </div>
+  </section>
+
+  <section class="section reviews on-steel">
+    <div class="wrap">
+      <div class="rev-head">
+        <h2>{biz.googleRating} stars. {biz.googleReviewCount} Google reviews.</h2>
+        <a class="btn btn-line" href={biz.googleMaps} rel="noopener">Read them on Google</a>
+      </div>
+      <div class="rev-grid">
+        {reviews.map((r) => <figure><div class="stars" aria-hidden="true">★★★★★</div><blockquote>{r.text}</blockquote><figcaption>{r.name}</figcaption></figure>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="split flip">
+    <div class="why">
+      <h2>Your junk goes to the right place</h2>
+      <p class="lede">If someone offers to haul a mountain of junk for a price that sounds too good to be true, a lot of those cheap jobs end up dumped in the desert.</p>
+      <p>We are against illegal dumping. All non-waste items are donated or recycled. HM Haulaway is family owned by {biz.owner}, and your business matters to us.</p>
+    </div>
+    <Image src={transfer} alt="The HM Haulaway trailer unloading at a Las Vegas transfer station, where the load is sorted for disposal and recycling." widths={[640, 1024]} sizes="(min-width:900px) 50vw, 100vw" width={1024} />
+  </section>
+
+  <section class="dump">
+    <Image src={dumpster} alt="A black roll-off dumpster filled with renovation debris in the driveway of a Las Vegas home at sunset." widths={[768, 1536]} sizes="100vw" width={1536} />
+    <div class="wrap dump-in">
+      <h2>Rather load it yourself?</h2>
+      <p class="lede">We rent driveway-safe dumpsters across the Las Vegas Valley too. We drop it off, you fill it, we haul it.</p>
+      <a class="btn btn-red" href="/services/dumpster-rentals/">Driveway-safe dumpster rentals</a>
+    </div>
+  </section>
+
+  <section class="section ig">
+    <div class="wrap ig-grid">
+      <div>
+        <h2>Follow the jobs</h2>
+        <p class="lede">Real jobs around the valley, posted on Instagram.</p>
+        <div class="btn-row"><a class="btn btn-line" href={biz.instagram} rel="noopener">@hmhaulawayservices</a><a class="btn btn-line" href="/jobs/">Recent jobs</a></div>
+      </div>
+      <InstagramFeed />
+    </div>
+  </section>
+
+  <section class="section on-steel where">
+    <div class="wrap map-grid">
+      <div>
+        <h2>Where we work</h2>
+        <ul class="areas">{biz.areas.map((area) => <li>{area}</li>)}</ul>
+        <p>{biz.hoursText}.</p>
+        <p><a href="/service-areas/">See all service areas</a></p>
+      </div>
+      <GoogleProfile />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap faq-grid">
+      <h2>Common questions</h2>
+      <Faq faqs={faqs} />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+figure{margin:0}
+.hero{position:relative;background:#05070c;color:#fff;overflow:hidden;min-height:min(86vh,860px);display:flex;align-items:center}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.hero::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(3,5,10,.78) 0%,rgba(3,5,10,.5) 45%,rgba(3,5,10,.12) 100%)}
+.hero-in{position:relative;z-index:2;width:100%;padding-block:clamp(40px,6vw,88px)}
+.hero-kick{color:#ff4a3f;font:800 clamp(1.25rem,2vw,1.7rem)/1 var(--display);text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-size:clamp(3.4rem,6.8vw,6.5rem);line-height:.92;max-width:13ch;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.hero .lede{max-width:44ch;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.hero .btn{min-height:64px;font-size:1.6rem}
+.hero .btn-line{color:#fff}.hero .btn-line:hover{background:#fff;color:var(--ink);border-color:#fff}
+.hero-proof{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:600;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.hero-proof a{color:#fff}
+
+.ba{display:grid;grid-template-columns:1fr 1fr;background:#000;gap:4px}
+.ba figure{position:relative}
+.ba img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}
+.ba span{position:absolute;left:0;top:0;background:#000;color:#fff;font:900 clamp(1.5rem,3vw,2.75rem)/1 var(--display);text-transform:uppercase;padding:.35em .6em}
+.ba span.red{background:var(--red)}
+
+.statement h2{font-size:clamp(3.4rem,11vw,10.5rem);line-height:.88}
+.steps-wrap{margin-top:clamp(20px,3vw,40px)}
+.steps{list-style:none;counter-reset:s;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.steps li{counter-increment:s;border-top:8px solid var(--ink);padding-top:14px}
+.steps li::before{content:counter(s);display:block;font:900 clamp(4.5rem,8vw,7.5rem)/.85 var(--display);color:var(--red);margin-bottom:10px}
+.steps p{margin:0}
+
+.price{padding-top:var(--section)}
+.price a{color:#fff}
+.price .btn-line{color:#fff}.price .btn-line:hover{background:#fff;color:var(--ink);border-color:#fff}
+.answer{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px clamp(24px,5vw,72px);align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.answer h2{margin:0;font-size:clamp(2.6rem,5.6vw,5rem);color:#fff}
+.answer .lede{margin:0;color:#fff}
+
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.split>:global(img){width:100%;height:100%;object-fit:cover;min-height:420px}
+.services,.why{padding:clamp(40px,6vw,88px) clamp(20px,5vw,72px)}
+.services h2,.why h2{font-size:clamp(2.75rem,6vw,5.5rem);line-height:.92}
+.services ul{list-style:none;padding:0;margin:0;columns:2;column-gap:24px}
+.services li{break-inside:avoid;border-top:1px solid var(--line)}
+.services li a{display:block;padding:9px 0;font:800 clamp(1.15rem,1.7vw,1.4rem)/1.1 var(--display);text-decoration:none}
+.services li a:hover{color:var(--red)}
+.ask{margin:18px 0 0;font-weight:700}
+.why{display:flex;flex-direction:column;justify-content:center;background:var(--paper)}
+
+.rev-head{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end;margin-bottom:clamp(24px,4vw,48px)}
+.rev-head h2{margin:0;color:#fff;font-size:clamp(2.75rem,6.4vw,6rem);line-height:.92;max-width:14ch}
+.rev-head .btn{color:#fff}
+.rev-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.rev-grid figure{border-top:4px solid var(--red);padding-top:16px}
+.stars{color:#ffc32b;font-size:1.3rem;letter-spacing:.1em;margin-bottom:8px}
+.rev-grid blockquote{margin:0;color:#fff;font-size:1.1rem;line-height:1.5}
+.rev-grid figcaption{margin-top:12px;font:800 1.4rem/1 var(--display);color:#fff}
+
+.dump{position:relative;color:#fff;background:#000;min-height:clamp(420px,46vw,680px);display:flex;align-items:flex-end;overflow:hidden}
+.dump>:global(img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dump::before{content:'';position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.42)}
+.dump-in{position:relative;z-index:2;width:100%;padding-block:clamp(32px,5vw,64px)}
+.dump h2{color:#fff;font-size:clamp(3rem,8vw,7.5rem);line-height:.9;max-width:12ch}
+.dump .lede{color:#fff;max-width:44ch}
+.dump .btn{min-height:60px;font-size:1.55rem}
+
+.ig-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:clamp(28px,5vw,72px);align-items:center}
+.ig-grid h2{font-size:clamp(3rem,7vw,6.5rem);line-height:.9}
+
+.map-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,5vw,64px);align-items:center}
+.where h2{color:#fff;font-size:clamp(2.75rem,5.6vw,5rem)}
+.where a{color:#fff}
+.areas{list-style:none;margin:0 0 16px;padding:0;columns:2;column-gap:16px;font:800 clamp(1.3rem,2vw,1.6rem)/1.1 var(--display)}
+.areas li{break-inside:avoid;padding-block:4px;color:#fff}
+
+.faq-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px clamp(24px,5vw,72px);align-items:start}
+.faq-grid h2{font-size:clamp(2.75rem,5.6vw,5rem);margin:0}
+
+@media (max-width:900px){
+  .hero{min-height:0;align-items:flex-end}
+  .hero-img{object-position:55% 40%}
+  .hero::before{background:rgba(3,5,10,.5)}
+  .hero .btn{width:100%}
+  .split,.answer,.map-grid,.faq-grid,.ig-grid{grid-template-columns:minmax(0,1fr)}
+  .split>:global(img){min-height:0;aspect-ratio:3/2;height:auto}
+  .flip>:global(img){order:-1}
+  .steps,.rev-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:420px){.services ul{columns:1}}
+</style>

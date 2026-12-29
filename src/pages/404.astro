@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { biz } from '../data/business';
+---
+<Base title="Page Not Found | HM Haulaway" description="This page could not be found. Head back to HM Haulaway's home page or services, or text us for a free estimate.">
+  <section class="on-steel plate pagehead lost">
+    <div class="wrap">
+      <h1>This page got hauled away</h1>
+      <p class="lede">We can't find what you were looking for. These will get you back on track.</p>
+      <div class="btn-row">
+        <a class="btn btn-red" href="/">Home</a>
+        <a class="btn btn-line" href="/services/">Services</a>
+        <a class="btn btn-line" href={biz.tel}>Call {biz.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+.lost.pagehead{padding-block:var(--section) calc(var(--section) + 18px)}
+.lost.pagehead h1{font-size:clamp(3.25rem,11vw,9.5rem);line-height:.92;max-width:14ch}
+</style>
