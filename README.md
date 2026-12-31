@@ -9,7 +9,7 @@ You don't need to know how to code. You tell Claude or ChatGPT what you want, lo
 | What | Where | What it does |
 |---|---|---|
 | Website files | GitHub (this page) | Stores the site and the history of every change |
-| Hosting | Cloudflare | Puts the site online. It updates by itself when you approve a change here |
+| Hosting | Netlify | Puts the site online. It updates by itself when you approve a change here |
 | Web address | Canva | hmhaulaway.com renews through your Canva account. **Don't let it expire** |
 | Making changes | Claude or ChatGPT, connected to GitHub | Edits the files for you |
 | Visitor numbers | Google Analytics | ID `G-1HGWXKELBD` |
@@ -22,7 +22,7 @@ You don't need to know how to code. You tell Claude or ChatGPT what you want, lo
    > Read README.md first. Don't change anything else. Make sure the site still builds, then create a pull request.
 
 3. Open the **pull request** on GitHub. That's a change waiting for your approval.
-4. Click the **preview link** Cloudflare adds. Check it on your phone too.
+4. Click the **preview link** Netlify adds. Check it on your phone too.
 5. If it looks right, click **Merge pull request**, then **Confirm merge**. The live site updates a few minutes later.
 
 **To undo a change:** open its pull request, click **Revert**, then merge the new pull request that creates.
@@ -108,8 +108,8 @@ Files that start with `real-` are your own job photos.
 
 - Built with [Astro](https://astro.build) as a static site. Node version is in `.node-version`.
 - Run it on a computer: `npm install`, then `npm run dev`. Build it: `npm run build`, which writes to `dist/`.
-- Hosted on Cloudflare Pages. Production branch `main`, build command `npm run build`, output folder `dist`.
-- On Cloudflare, `main` builds as the live site. Every other branch builds as a preview that is hidden from Google and has Analytics off. `astro.config.mjs` controls this.
-- `functions/_middleware.ts` sends www.hmhaulaway.com to hmhaulaway.com and gives AI assistants a plain-text copy of each page. `agent-ready/` supports that.
+- Hosted on Netlify. Production branch `main`, build command `npm run build`, output folder `dist`. `netlify.toml` holds these settings.
+- On Netlify, `main` builds as the live site. Every other branch builds as a preview that is hidden from Google and has Analytics off. `astro.config.mjs` controls this.
+- Netlify sends www.hmhaulaway.com to hmhaulaway.com (domain settings). `netlify/edge-functions/agent-ready.js` gives AI assistants a plain-text copy of each page. `agent-ready/` supports that.
 - `public/_headers` and `public/_redirects` hold the security settings and redirects.
-- `vercel.json` and `.vercelignore` are left over from the previous host. Cloudflare ignores them.
+- `vercel.json`, `.vercelignore` and `functions/` are left over from earlier hosts. Netlify ignores them.

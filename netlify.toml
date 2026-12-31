@@ -1,0 +1,10 @@
+# Netlify settings for hmhaulaway.com. The main branch is the live site.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Gives AI assistants a plain-text copy of each page when they ask for one.
+[[edge_functions]]
+  function = "agent-ready"
+  path = "/*"
+  excludedPath = ["/_astro/*", "/_md/*"]
