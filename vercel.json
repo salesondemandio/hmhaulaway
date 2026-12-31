@@ -31,6 +31,15 @@
           "value": "noindex"
         }
       ]
+    },
+    {
+      "source": "/(favicon.png|og-trailer.jpg)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -40,6 +49,17 @@
         {
           "type": "host",
           "value": "www.hmhaulaway.com"
+        }
+      ],
+      "destination": "https://hmhaulaway.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "site-plum-beta-92.vercel.app"
         }
       ],
       "destination": "https://hmhaulaway.com/:path*",

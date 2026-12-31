@@ -35,15 +35,15 @@ const review = reviews.find((item) => item.name === reviewerBySlug[service.slug]
 const beforeAfterSlugs = ['garage-cleanouts', 'house-cleanouts', 'estate-cleanouts', 'hoarder-cleanouts', 'storage-unit-cleanouts'];
 const heroPhotos = beforeAfterSlugs.includes(service.slug)
   ? [
-      { src: garageBefore, alt: 'Open two-car garage packed to the ceiling with boxes, mattresses, a couch and furniture.' },
-      { src: garageAfter, alt: 'Empty two-car garage with a clean concrete floor and bare walls.' },
+      { src: garageBefore, alt: 'Illustration of an open two-car garage packed to the ceiling with boxes, mattresses, a couch and furniture.' },
+      { src: garageAfter, alt: 'Illustration of an empty two-car garage with a clean concrete floor and bare walls.' },
     ]
   : service.slug === 'dumpster-rentals'
-    ? [{ src: dumpsterImg, alt: 'Black roll-off dumpster full of construction debris on a home driveway at sunset.' }]
+    ? [{ src: dumpsterImg, alt: 'Illustration of a black roll-off dumpster full of construction debris on a home driveway at sunset.' }]
     : service.slug === 'mattress-removal'
       ? [{ src: stairsReal, pos: '50% 22%', alt: 'Two HM Haulaway crew members in red shirts carrying a mattress down a curved staircase inside a Las Vegas home.' }]
       : service.slug === 'furniture-removal'
-        ? [{ src: haulImg, alt: 'Two workers carrying an old couch up a ramp into a black dump trailer in a Las Vegas driveway at sunset.' }]
+        ? [{ src: haulImg, alt: 'Illustration of two workers carrying an old couch up a ramp into a black dump trailer in a driveway at sunset.' }]
         : [{ src: curbReal, alt: 'An HM Haulaway crew member in a red shirt carrying a broken shelf down a Las Vegas driveway to the trailer, with a mattress already loaded.' }];
 ---
 <Base title={service.metaTitle} description={service.metaDescription} schema={[breadcrumbs(crumbs), serviceSchema(service.name, service.answer, path), faqPage(service.faqs)]}>
@@ -58,7 +58,7 @@ const heroPhotos = beforeAfterSlugs.includes(service.slug)
       </div>
     </section>
     <div class="hero-band">
-      {heroPhotos.map((photo) => <Image src={photo.src} alt={photo.alt} style={photo.pos ? `object-position:${photo.pos}` : undefined} widths={heroPhotos.length > 1 ? [480, 768, 1024] : [768, 1280, 1536]} sizes={heroPhotos.length > 1 ? '(max-width: 480px) 100vw, 50vw' : '100vw'} loading="eager" />)}
+      {heroPhotos.map((photo, index) => <Image src={photo.src} alt={photo.alt} style={photo.pos ? `object-position:${photo.pos}` : undefined} widths={heroPhotos.length > 1 ? [480, 768, 1024] : [480, 768, 1280, 1536]} sizes={heroPhotos.length > 1 ? '(max-width: 480px) 100vw, 50vw' : '100vw'} loading="eager" fetchpriority={index === 0 ? 'high' : undefined} />)}
     </div>
   </div>
 
@@ -82,6 +82,7 @@ const heroPhotos = beforeAfterSlugs.includes(service.slug)
         <p class="lede">{service.priceNote}</p>
         <p class="btn-row"><a class="btn btn-red" href={biz.tel}>Call {biz.phoneDisplay}</a><a class="btn btn-line" href={biz.smsPhoto}>Text a photo</a></p>
         <p><a href="/load-size/">Estimate your load size</a></p>
+        <p>We cover <a href="/service-areas/">Las Vegas, Henderson and the rest of the valley</a>. More answers are in the <a href="/faq/">FAQ</a>.</p>
       </div>
       <Image class="price-photo" src={loadedImg} alt="Gabe from HM Haulaway, in a red company shirt, opening the back gate of the black junk removal trailer in a Las Vegas driveway." widths={[400, 800]} sizes="(max-width: 860px) 100vw, 560px" />
     </div>

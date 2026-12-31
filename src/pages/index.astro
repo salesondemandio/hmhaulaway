@@ -11,8 +11,6 @@ import { services } from '../data/services';
 import { faqPage } from '../data/schema';
 import before from '../assets/ai-garage-before.png';
 import after from '../assets/ai-garage-after.png';
-import haul from '../assets/ai-haul.png';
-import loaded from '../assets/ai-loaded.png';
 import dumpster from '../assets/ai-dumpster.png';
 import trailerReal from '../assets/real-trailer-driveway.jpg';
 import stairsReal from '../assets/real-mattress-stairs.jpg';
@@ -29,7 +27,7 @@ const faqs = [
 ---
 <Base
   title="Junk Removal Las Vegas | Same-Day Haul Away | HM Haulaway"
-  description={`Family-owned Las Vegas junk removal and dumpster rental. Call or text a photo for a free quote. Same-day if you reach us by 10 AM.`}
+  description={`Family-owned junk removal and dumpster rental in Las Vegas and Henderson. Call or text a photo for a free quote. Same-day service if you reach us by 10 AM.`}
   schema={[faqPage(faqs)]}
 >
   <section class="hero">
@@ -47,8 +45,8 @@ const faqs = [
   </section>
 
   <section class="ba">
-    <figure><Image src={before} alt="A two-car garage packed to the ceiling with a couch, mattresses, boxes and furniture." widths={[640, 1024]} sizes="(min-width:760px) 50vw, 100vw" width={1024} /><span>Before</span></figure>
-    <figure><Image src={after} alt="A completely empty, clean two-car garage with the door rolled up." widths={[640, 1024]} sizes="(min-width:760px) 50vw, 100vw" width={1024} /><span class="red">After</span></figure>
+    <figure><Image src={before} alt="Illustration of a two-car garage packed to the ceiling with a couch, mattresses, boxes and furniture." widths={[640, 1024]} sizes="(min-width:760px) 50vw, 100vw" width={1024} /><span>Before</span></figure>
+    <figure><Image src={after} alt="Illustration of a completely empty, clean two-car garage with the door rolled up." widths={[640, 1024]} sizes="(min-width:760px) 50vw, 100vw" width={1024} /><span class="red">After</span></figure>
   </section>
 
   <section class="section statement">
@@ -81,7 +79,7 @@ const faqs = [
     <div class="services">
       <h2>What we haul away</h2>
       <ul>{services.map((item) => <li><a href={`/services/${item.slug}/`}>{item.name}</a></li>)}</ul>
-      <p class="ask">Not listed? <a href={biz.sms}>Please ask.</a></p>
+      <p class="ask">Not listed? <a href={biz.sms}>Text us to ask.</a></p>
     </div>
   </section>
 
@@ -107,7 +105,7 @@ const faqs = [
   </section>
 
   <section class="dump">
-    <Image src={dumpster} alt="A black roll-off dumpster filled with renovation debris in the driveway of a Las Vegas home at sunset." widths={[768, 1536]} sizes="100vw" width={1536} />
+    <Image src={dumpster} alt="Illustration of a black roll-off dumpster filled with renovation debris in a home driveway at sunset." widths={[768, 1536]} sizes="100vw" width={1536} />
     <div class="wrap dump-in">
       <h2>Rather load it yourself?</h2>
       <p class="lede">We rent driveway-safe dumpsters across the Las Vegas Valley too. We drop it off, you fill it, we haul it.</p>

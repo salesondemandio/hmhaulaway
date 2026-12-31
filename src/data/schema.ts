@@ -2,7 +2,7 @@ import { biz } from './business';
 import { services } from './services';
 
 // Bump this, and the visible "Last updated" lines that read it, whenever pricing or FAQ content changes.
-export const lastUpdated = { iso: '2026-11-03', label: 'November 2026' };
+export const lastUpdated = { iso: '2026-12-31', label: 'December 2026' };
 
 const abs = (path: string) => `${biz.url}${path}`;
 const businessId = abs('/#business');
@@ -21,7 +21,7 @@ const business = {
   logo: abs('/favicon.png'), image: abs('/og-trailer.jpg'), slogan: biz.tagline, employee: reference(ownerId),
   description: 'Family-owned junk removal, cleanouts, small to medium demolition and dumpster rentals across the Las Vegas Valley. Call or text for a free quote.',
   address: { '@type': 'PostalAddress', addressLocality: 'Las Vegas', addressRegion: 'NV', addressCountry: 'US' },
-  areaServed, hasMap: biz.googleMaps, sameAs: [biz.instagram, biz.nextdoor, biz.googleMaps],
+  areaServed, hasMap: biz.googleMaps, sameAs: [biz.instagram, biz.nextdoor],
   currenciesAccepted: 'USD', paymentAccepted: biz.payments.join(', '),
   openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '07:00', closes: '19:00' }, { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '09:00', closes: '19:00' }, { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Sunday', opens: '08:00', closes: '19:00' }],
   hasOfferCatalog: reference(catalogId),
@@ -29,7 +29,7 @@ const business = {
 
 const website = { '@type': 'WebSite', '@id': websiteId, url: `${biz.url}/`, name: 'HM Haulaway', alternateName: biz.name, publisher: reference(businessId), inLanguage: 'en-US' };
 
-const owner = { '@type': 'Person', '@id': ownerId, name: biz.owner, jobTitle: 'Owner', worksFor: reference(businessId) };
+const owner = { '@type': 'Person', '@id': ownerId, name: biz.owner, jobTitle: 'Owner', url: abs('/about/'), worksFor: reference(businessId) };
 
 const catalog = {
   '@type': 'OfferCatalog', '@id': catalogId, name: 'HM Haulaway services',
@@ -61,17 +61,22 @@ export const servicesOverview = () => ({
 type Node = Record<string, unknown>;
 
 // One connected @graph per page. A visible FAQ makes the page node itself an FAQPage rather than a second page.
+// The home page is the exception: it is about the business, so its FAQ is a separate node.
 export const pageGraph = ({ path, title, description, nodes = [], dateModified, authored = false }: {
   path: string; title: string; description: string; nodes?: object[]; dateModified?: string; authored?: boolean;
 }) => {
   const list = nodes as Node[];
   const faq = list.find((node) => node['@type'] === 'FAQPage');
   const crumb = list.find((node) => node['@type'] === 'BreadcrumbList');
+  const svc = list.find((node) => node['@type'] === 'Service');
+  const home = path === '/';
+  const pageId = `${abs(path)}#webpage`;
   const page = {
-    '@type': faq ? ['WebPage', 'FAQPage'] : 'WebPage', '@id': `${abs(path)}#webpage`, url: abs(path), name: title, description,
-    isPartOf: reference(websiteId), about: reference(businessId), inLanguage: 'en-US',
-    breadcrumb: crumb && reference(crumb['@id'] as string), mainEntity: faq?.mainEntity, dateModified,
+    '@type': faq && !home ? 'FAQPage' : 'WebPage', '@id': pageId, url: abs(path), name: title, description,
+    isPartOf: reference(websiteId), about: reference(svc ? (svc['@id'] as string) : businessId), inLanguage: 'en-US',
+    breadcrumb: crumb && reference(crumb['@id'] as string), mainEntity: home ? reference(businessId) : faq?.mainEntity, dateModified,
     author: authored ? reference(ownerId) : undefined,
   };
-  return { '@context': 'https://schema.org', '@graph': [website, business, owner, catalog, page, ...list.filter((node) => node !== faq)] };
+  const homeFaq = home && faq ? [{ ...faq, '@id': abs('/#faq'), isPartOf: reference(pageId) }] : [];
+  return { '@context': 'https://schema.org', '@graph': [website, business, owner, catalog, page, ...homeFaq, ...list.filter((node) => node !== faq)] };
 };

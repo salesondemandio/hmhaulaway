@@ -41,6 +41,8 @@ ${services.map((item) => `- [${item.name}](${biz.url}/services/${item.slug}/): $
 - [Estimate your load size](${biz.url}/load-size/)
 - [Recent jobs](${biz.url}/jobs/)
 - [Service area](${biz.url}/service-areas/)
+- [Junk removal in Henderson](${biz.url}/service-areas/henderson/)
+- [Bulk trash pickup in Las Vegas: the rules, and when to call a hauler](${biz.url}/bulk-trash-pickup-las-vegas/)
 - [FAQ](${biz.url}/faq/)
 - [About](${biz.url}/about/)
 - [Contact](${biz.url}/contact/)

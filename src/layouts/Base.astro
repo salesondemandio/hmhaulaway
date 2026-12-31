@@ -8,10 +8,10 @@ import wordmark from '../assets/wordmark.png';
 import plateTexture from '../assets/diamond-plate.png';
 import { biz } from '../data/business';
 import { pageGraph } from '../data/schema';
-interface Props { title: string; description: string; schema?: object[]; ogImage?: string; dateModified?: string; authored?: boolean }
-const { title, description, schema = [], dateModified, authored } = Astro.props;
-// Preview deployments stay out of search and out of the client's GA until launch (PUBLIC_LIVE=true).
-const live = import.meta.env.PUBLIC_LIVE === 'true';
+import { live } from '../data/live';
+interface Props { title: string; description: string; schema?: object[]; ogImage?: string; dateModified?: string; authored?: boolean; notFound?: boolean }
+const { title, description, schema = [], dateModified, authored, notFound = false } = Astro.props;
+// Preview builds stay out of search and out of the client's GA. See src/data/live.ts.
 const canonical = new URL(Astro.url.pathname, biz.url).href;
 const nav = [['Services','/services/'],['Dumpsters','/services/dumpster-rentals/'],['Load size','/load-size/'],['Jobs','/jobs/'],['Service area','/service-areas/'],['FAQ','/faq/'],['About','/about/'],['Contact','/contact/']];
 const plate = await getImage({ src: plateTexture, width: 800, format: 'webp', quality: 70 });
@@ -22,8 +22,8 @@ const jsonld = pageGraph({ path: Astro.url.pathname, title, description, nodes: 
 <head>
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>{title}</title><meta name="description" content={description} />
-<link rel="canonical" href={canonical} />
-{!live && <meta name="robots" content="noindex,nofollow" />}
+{!notFound && <link rel="canonical" href={canonical} />}
+{!live ? <meta name="robots" content="noindex,nofollow" /> : notFound && <meta name="robots" content="noindex" />}
 <link rel="icon" href="/favicon.png" /><meta name="theme-color" content="#0e0f10" />
 <meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={description} />
 <meta property="og:url" content={live ? canonical : new URL(Astro.url.pathname, biz.previewUrl).href} /><meta property="og:site_name" content={biz.name} /><meta property="og:image" content={`${live ? biz.url : biz.previewUrl}/og-trailer.jpg`} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />

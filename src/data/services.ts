@@ -7,7 +7,7 @@ export const services: Service[] = [
     slug: 'junk-removal', name: 'Junk Removal',
     short: 'Mixed loads of household and yard junk, quoted by trailer space.',
     metaTitle: 'Junk Removal Las Vegas, Quoted by Volume | HM Haulaway',
-    metaDescription: 'Junk and trash removal across Las Vegas and Henderson. Call or text a photo for a free quote. Labor and dump fees included.',
+    metaDescription: 'Junk and trash removal across Las Vegas and Henderson, quoted by trailer space. Call or text a photo for a free quote. Labor and dump fees are included.',
     answer: 'Junk and trash removal in the Las Vegas Valley, including Henderson, is quoted by how much of our dump trailer your items fill. Call or text a photo for a free, no-obligation quote. Labor, dump fees and mileage are part of that quote, and clean-up is included.',
     includes: [
       'Mixed household junk: boxes, bags, broken furniture and old electronics',

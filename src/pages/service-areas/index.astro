@@ -1,12 +1,12 @@
 ---
 import { Image } from 'astro:assets';
-import Base from '../layouts/Base.astro';
-import Crumbs from '../components/Crumbs.astro';
-import CtaBand from '../components/CtaBand.astro';
-import GoogleProfile from '../components/GoogleProfile.astro';
-import { biz, jobs } from '../data/business';
-import { breadcrumbs } from '../data/schema';
-import hero from '../assets/real-trailer-driveway.jpg';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import GoogleProfile from '../../components/GoogleProfile.astro';
+import { biz, jobs } from '../../data/business';
+import { breadcrumbs } from '../../data/schema';
+import hero from '../../assets/real-trailer-driveway.jpg';
 
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Service area', path: '/service-areas/' }];
 const nearbyJobs = jobs.filter((job) => job.place.includes('Red Rock') || job.place === 'Town Square');
@@ -20,7 +20,7 @@ const nearbyJobs = jobs.filter((job) => job.place.includes('Red Rock') || job.pl
   <Crumbs items={crumbs} />
   <div class="wrap intro">
     <h1>Junk removal in Las Vegas, Henderson and across the valley</h1>
-    <p class="lede">Looking for junk removal near you? HM Haulaway serves the whole Las Vegas Valley, from Summerlin and Centennial Hills to Henderson and Boulder City. Call or text a photo for the same free quote wherever you are. We are open 7 days, 7 AM to 7 PM.</p>
+    <p class="lede">Looking for junk removal near you? HM Haulaway serves the whole Las Vegas Valley, from Summerlin and Centennial Hills to Henderson and Boulder City. Call or text a photo for the same free quote wherever you are. {biz.hoursText}.</p>
   </div>
   </div>
   <div class="bleed"><Image src={hero} alt="A black HM Haulaway junk removal dump trailer, with the logo and phone number on the side, parked in the driveway of a Las Vegas home under palm trees." widths={[640,1024,1536]} sizes="100vw" format="webp" loading="eager" /></div>
@@ -28,10 +28,15 @@ const nearbyJobs = jobs.filter((job) => job.place.includes('Red Rock') || job.pl
   <div class="wrap places">
     <div>
       <h2>Which areas do you serve?</h2>
-      <ul>{biz.areas.map((area) => <li>{area}</li>)}</ul>
+      <ul>{biz.areas.map((area) => <li>{area === 'Henderson' ? <a href="/service-areas/henderson/">{area}</a> : area}</li>)}</ul>
       <p class="zip">Not sure if we reach you? <a href={biz.sms}>Text your zip code.</a></p>
     </div>
     <div class="map"><GoogleProfile /></div>
+  </div>
+
+  <div class="wrap jobs">
+    <h2>What can you haul away near me?</h2>
+    <p>The same services everywhere we go: <a href="/services/junk-removal/">junk removal</a>, <a href="/services/garage-cleanouts/">garage cleanouts</a>, <a href="/services/house-cleanouts/">house clean outs</a>, <a href="/services/furniture-removal/">furniture</a> and <a href="/services/appliance-removal/">appliance removal</a>, and <a href="/services/dumpster-rentals/">driveway-safe dumpster rentals</a>. See <a href="/services/">all services</a>, or read how <a href="/bulk-trash-pickup-las-vegas/">bulk trash pickup works in Las Vegas</a> if you are deciding between the curb and a hauler.</p>
   </div>
 
   <div class="wrap jobs">

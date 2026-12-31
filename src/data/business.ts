@@ -11,15 +11,13 @@ export const biz = {
   smsPhoto: 'sms:+17024204488?&body=Hi%20Gabe%2C%20here%20are%20photos%20of%20what%20I%20need%20hauled%20away.%20My%20zip%20code%20is%20',
   email: 'hm.haulaway.services@hotmail.com',
   url: 'https://hmhaulaway.com',
-  // shortcut: share previews load the image from the public demo until the domain points here; switch to url at launch.
+  // Only used by preview builds, for link-sharing tags. The live site uses url.
   previewUrl: 'https://site-plum-beta-92.vercel.app',
   instagram: 'https://www.instagram.com/hmhaulawayservices/',
   nextdoor: 'https://nextdoor.com/pages/hm-haul-away-services-las-vegas-nv/',
   googleMaps: 'https://maps.google.com/?cid=14583084216961793650',
   googleRating: '5.0',
-  googleReviewCount: 134,
-  igFollowers: 760,
-  igPosts: 212,
+  googleReviewCount: 139,
   gaId: 'G-1HGWXKELBD',
   mapEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d412868.16168399074!2d-115.10722854999999!3d36.056113499999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xa3052b9261c93dbd%3A0xca6185d4b19cfe72!2sHM%20Haulaway%20Services!5e0!3m2!1sen!2sus!4v1755291300968!5m2!1sen!2sus',
   hoursText: 'Open 7 days: Mon-Fri 7 AM to 7 PM, Sat 9 AM to 7 PM, Sun 8 AM to 7 PM',

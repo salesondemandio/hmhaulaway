@@ -1,0 +1,133 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import { biz } from '../data/business';
+import { breadcrumbs, faqPage, lastUpdated } from '../data/schema';
+import hero from '../assets/real-curb-load.jpg';
+
+const path = '/bulk-trash-pickup-las-vegas/';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Bulk trash pickup in Las Vegas', path }];
+
+// Every rule below is from Republic Services' Southern Nevada bulk item set-out flyer. Recheck the flyer before changing any of them.
+const flyer = 'https://www.republicservices.com/sites/default/files/legacy_documents/Muni/Southern%20Nevada/Southern-NV-Bulk-item-setout.pdf';
+const schedule = 'https://www.republicservices.com/municipality/southern-nevada';
+
+const rules = [
+  'Each item is six feet long or less.',
+  'No loose trash. Everything is contained.',
+  'No nails or screws sticking out of wood.',
+  'Soiled mattresses are wrapped in plastic.',
+  'Tree branches are bundled and tied, and each bundle weighs 50 pounds or less.',
+  'Items sit at the curb. The crew does not take anything from private property.',
+  'No refrigerators and nothing else that contains Freon.',
+];
+
+const compare = [
+  ['The junk is in the house, the garage or the backyard', 'Not taken. Items have to be at the curb.', 'We carry it out from where it sits.'],
+  ['A refrigerator, freezer or anything with Freon', 'Not taken.', 'We haul appliances. Text a photo first.'],
+  ['It has to be gone today', 'The bulk truck comes every other week.', 'Usually same-day if you contact us before 10 AM.'],
+  ['A loose pile, or boards with nails in them', 'Has to be contained, with no nails or screws sticking out.', 'We load it as it is and clean up the spot.'],
+  ['Anything longer than six feet', 'Not taken.', 'Text a photo and we will tell you.'],
+];
+
+const faqs = [
+  { q: 'Is bulk trash pickup every week in Las Vegas?', a: 'No. Republic Services sends the bulk truck every other week. Look up your address on its Southern Nevada page to see which weeks are yours.' },
+  { q: 'Will the bulk truck take a refrigerator?', a: 'No. The Republic Services set-out rules exclude refrigerators and any item that contains Freon.' },
+  { q: 'Will the bulk truck take a mattress?', a: 'Yes, at the curb. A soiled mattress has to be wrapped in plastic.' },
+  { q: 'Can I leave bulk items in my driveway or side yard?', a: 'No. Items must be placed curbside. The crew will not remove them from private property.' },
+  { q: 'What if I cannot get my items to the curb?', a: `Text photos to ${biz.phoneDisplay}. We carry items out from inside the house, the garage, the side yard or the backyard, and the labor is part of the quote.` },
+];
+---
+<Base
+  title="Bulk Trash Pickup Las Vegas: What Gets Taken | HM Haulaway"
+  description="Republic Services picks up bulk items at the curb every other week in Las Vegas. See the set-out rules, what the truck leaves behind and when to call a hauler."
+  schema={[breadcrumbs(crumbs), faqPage(faqs)]}
+  dateModified={lastUpdated.iso}
+  authored
+>
+  <div class="on-steel plate pagehead">
+    <Crumbs items={crumbs} />
+    <section class="wrap hero">
+      <h1>Bulk trash pickup in Las Vegas: what the truck takes and what it leaves</h1>
+      <p class="lede">Republic Services sends a bulk truck every other week for items that do not fit in your cart. Items have to be at the curb, six feet long or less, with loose trash contained. The truck does not take refrigerators or anything with Freon, and the crew does not come onto your property.</p>
+      <p class="by">By {biz.owner}, owner of HM Haulaway. Last updated {lastUpdated.label}. Rules are from the <a href={flyer} rel="noopener">Republic Services Southern Nevada bulk item flyer</a>.</p>
+    </section>
+  </div>
+  <div class="bleed"><Image src={hero} alt="An HM Haulaway crew member in a red shirt carrying a broken shelf down a Las Vegas driveway to the trailer, with a mattress already loaded." widths={[480, 768, 1280, 1536]} sizes="100vw" format="webp" loading="eager" fetchpriority="high" /></div>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2>What are the bulk pickup rules?</h2>
+        <p class="lede">Republic Services lists seven. Miss one and the item can be left at the curb.</p>
+        <ol class="rules tips">{rules.map((rule) => <li>{rule}</li>)}</ol>
+      </div>
+      <div>
+        <h2>When is my bulk pickup day?</h2>
+        <p class="lede">It depends on your address. Republic Services has a schedule lookup on its <a href={schedule} rel="noopener">Southern Nevada page</a>. Enter your address to see your trash day and your bulk weeks.</p>
+        <p>Rules and schedules can change, so check with Republic Services before you set anything out.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section concrete">
+    <div class="wrap">
+      <h2>When should I call a junk hauler instead?</h2>
+      <p class="lede">If your items fit the rules and you can wait for your bulk week, use the bulk truck. These are the jobs it leaves behind.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col">Your situation</th><th scope="col">Bulk pickup</th><th scope="col">HM Haulaway</th></tr></thead>
+          <tbody>{compare.map(([situation, bulk, us]) => <tr><th scope="row">{situation}</th><td data-label="Bulk pickup">{bulk}</td><td data-label="HM Haulaway">{us}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p>We quote by how much of our dump trailer your items fill. Labor, dump fees and mileage are part of the quote. <a href="/load-size/">Estimate your load size</a>, or see <a href="/services/junk-removal/">junk removal</a>, <a href="/services/appliance-removal/">appliance removal</a>, <a href="/services/mattress-removal/">mattress removal</a> and <a href="/services/furniture-removal/">furniture removal</a>.</p>
+      <p class="btn-row"><a class="btn btn-red" href={biz.smsPhoto}>Text a photo</a><a class="btn btn-line" href={biz.tel}>Call {biz.phoneDisplay}</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="long">Questions about bulk pickup in Las Vegas</h2>
+      <Faq faqs={faqs} />
+      <p>In Henderson? See <a href="/service-areas/henderson/">junk removal in Henderson</a>.</p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+.hero{padding-block:clamp(24px,4vw,48px) clamp(16px,3vw,32px)}
+.hero h1{max-width:18ch}
+.by{color:var(--on-dark-muted);font-size:1rem}
+h2{overflow-wrap:break-word}
+.bleed :global(img){display:block;width:100%;height:auto;aspect-ratio:3 / 2;object-fit:cover;object-position:50% 40%}
+@media (min-width:760px){.bleed :global(img){aspect-ratio:21 / 9}}
+.concrete{background:var(--paper)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,80px)}
+.rules{list-style:none;margin:0;padding:0;border-bottom:2px solid var(--ink)}
+.rules li{border-top:2px solid var(--ink);padding-block:14px;font-size:1.125rem;font-weight:600;line-height:1.4}
+.tips{counter-reset:tip}
+.tips li{counter-increment:tip;display:grid;grid-template-columns:2.25rem minmax(0,1fr);gap:8px}
+.tips li::before{content:counter(tip);font:900 1.9rem/1 var(--display);color:var(--red-dark)}
+.scroll{overflow-x:auto;margin-bottom:24px}
+table{width:100%;min-width:620px;border-collapse:collapse;font-size:1.0625rem;line-height:1.4}
+th,td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-top:2px solid var(--ink)}
+thead th{border-top:0;font:800 1.25rem/1.1 var(--display);text-transform:uppercase}
+tbody th{font-weight:700;width:34%}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:2px solid var(--ink)}
+@media (max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){
+  table{min-width:0}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody,tr,tbody th,td{display:block;width:auto}
+  tr{border-top:2px solid var(--ink);padding-block:14px}
+  tbody tr:last-child{border-bottom:2px solid var(--ink)}
+  tbody th,td,tbody tr:last-child th,tbody tr:last-child td{border:0;padding:0 0 8px}
+  tbody th{font-size:1.2rem}
+  td::before{content:attr(data-label) ': ';font-weight:700}
+}
+</style>

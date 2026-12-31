@@ -1,0 +1,122 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Faq from '../../components/Faq.astro';
+import { biz } from '../../data/business';
+import { breadcrumbs, faqPage, service as serviceSchema } from '../../data/schema';
+import hero from '../../assets/real-trailer-driveway.jpg';
+
+const path = '/service-areas/henderson/';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Service area', path: '/service-areas/' }, { name: 'Henderson', path }];
+const listFormat = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' });
+
+const answer = 'HM Haulaway hauls junk out of Henderson homes, garages and businesses, from Green Valley to Anthem and Lake Las Vegas. Text a photo of what needs to go and we send back a free quote based on how much of our dump trailer it fills. Labor, dump fees and mileage are part of that quote.';
+
+// Neighborhood names only. Add a job story here when Gabe has one from Henderson.
+const neighborhoods = ['Green Valley', 'Green Valley Ranch', 'Anthem', 'Seven Hills', 'MacDonald Ranch', 'Inspirada', 'Cadence', 'Whitney Ranch', 'Lake Las Vegas', 'Downtown Henderson'];
+
+const hauls = [
+  ['Junk removal', '/services/junk-removal/', 'Mixed loads from the house, garage or yard.'],
+  ['Garage cleanouts', '/services/garage-cleanouts/', 'The whole garage, or just the half you cannot park in.'],
+  ['House clean outs', '/services/house-cleanouts/', 'Move-outs, rentals and family homes.'],
+  ['Furniture removal', '/services/furniture-removal/', 'Couches, beds, dressers and patio sets.'],
+  ['Appliance removal', '/services/appliance-removal/', 'Fridges, washers, dryers and stoves.'],
+  ['Yard waste clean up', '/services/yard-waste-removal/', 'Branches, palm fronds and landscape debris.'],
+  ['Construction debris removal', '/services/construction-debris-removal/', 'What is left after a remodel.'],
+  ['Dumpster rentals', '/services/dumpster-rentals/', 'A driveway-safe 15-yard dumpster for 1 to 3 days.'],
+];
+
+const faqs = [
+  { q: 'Do you charge more to come to Henderson?', a: 'Mileage is part of every quote, along with labor and dump fees. Text your zip code with your photos and the quote you get back is the quote for your address.' },
+  { q: 'Can you come to Henderson the same day?', a: 'Usually, if you contact us before 10 AM.' },
+  { q: 'Do you work weekends in Henderson?', a: `Yes. ${biz.hoursText}.` },
+  { q: 'Can I get a dumpster in a Henderson HOA neighborhood?', a: 'Our dumpster rentals are driveway-safe and go out for 1 to 3 days. Check your HOA rules first, then text us the dates you want.' },
+  { q: 'How do I pay?', a: `${listFormat.format(biz.payments)}.` },
+];
+---
+<Base
+  title="Junk Removal Henderson NV | Free Photo Quote | HM Haulaway"
+  description="Junk removal and driveway-safe dumpster rental in Henderson, NV, from Green Valley to Anthem. Text a photo for a free quote. Same-day if you reach us by 10 AM."
+  schema={[breadcrumbs(crumbs), serviceSchema('Junk Removal in Henderson, NV', answer, path), faqPage(faqs)]}
+>
+  <div class="on-steel plate pagehead">
+    <Crumbs items={crumbs} />
+    <section class="wrap hero">
+      <h1>Junk removal in Henderson, NV</h1>
+      <p class="lede">{answer}</p>
+      <div class="btn-row">
+        <a class="btn btn-red" href={biz.smsPhoto}>Text a photo</a>
+        <a class="btn btn-line" href={biz.tel}>Call {biz.phoneDisplay}</a>
+      </div>
+    </section>
+  </div>
+  <div class="bleed"><Image src={hero} alt="A black HM Haulaway junk removal dump trailer, with the logo and phone number on the side, parked in the driveway of a Las Vegas home under palm trees." widths={[480, 768, 1280, 1536]} sizes="100vw" format="webp" loading="eager" fetchpriority="high" /></div>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2>Which parts of Henderson do you cover?</h2>
+        <p class="lede">All of it. If your address is in Henderson, we come to you.</p>
+        <ul class="rules">{neighborhoods.map((name) => <li>{name}</li>)}</ul>
+        <p>Not sure? <a href={biz.sms}>Text your zip code.</a> We also cover <a href="/service-areas/">Las Vegas and the rest of the valley</a>.</p>
+      </div>
+      <div>
+        <h2>How do I get a quote?</h2>
+        <ol class="rules tips">
+          <li>Text photos of everything that is going to {biz.phoneDisplay}, with your zip code and when you need it gone.</li>
+          <li>We send back a free quote. If the items match your pictures, it should not change when we arrive.</li>
+          <li>Pick a time. Contact us before 10 AM and same-day service is usually possible.</li>
+          <li>We carry it out, load it and clean up the spot. You do not lift anything.</li>
+        </ol>
+        <p><a href="/load-size/">See how much of the trailer your load will fill</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section concrete">
+    <div class="wrap">
+      <h2>What do you haul away in Henderson?</h2>
+      <ul class="hauls">{hauls.map(([name, href, note]) => <li><a href={href}>{name}</a><span>{note}</span></li>)}</ul>
+      <p><a href="/services/">See all 19 services</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Should I use Henderson bulk pickup instead?</h2>
+      <p class="lede">If your items fit the rules and you can wait for your bulk week, yes. Republic Services sends a bulk truck every other week for items at the curb that are six feet long or less. It does not take refrigerators or anything with Freon, and it does not come onto your property.</p>
+      <p>Call us when the junk is inside the house or the backyard, when a fridge is part of the pile, or when it has to be gone today. <a href="/bulk-trash-pickup-las-vegas/">Read the full bulk pickup rules</a>.</p>
+    </div>
+  </section>
+
+  <section class="section concrete">
+    <div class="wrap">
+      <h2 class="long">Questions about junk removal in Henderson</h2>
+      <Faq faqs={faqs} />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+.hero{padding-block:clamp(24px,4vw,48px) clamp(16px,3vw,32px)}
+.hero .lede{margin-bottom:1.5em}
+h2{overflow-wrap:break-word}
+.bleed :global(img){display:block;width:100%;height:auto;aspect-ratio:3 / 2;object-fit:cover;object-position:50% 38%}
+@media (min-width:760px){.bleed :global(img){aspect-ratio:21 / 9}}
+.concrete{background:var(--paper)}
+.narrow{max-width:46rem}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,80px)}
+.rules{list-style:none;margin:0 0 24px;padding:0;border-bottom:2px solid var(--ink)}
+.rules li{border-top:2px solid var(--ink);padding-block:14px;font-size:1.125rem;font-weight:600;line-height:1.4}
+.tips{counter-reset:tip}
+.tips li{counter-increment:tip;display:grid;grid-template-columns:2.25rem minmax(0,1fr);gap:8px}
+.tips li::before{content:counter(tip);font:900 1.9rem/1 var(--display);color:var(--red-dark)}
+.hauls{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 clamp(24px,4vw,48px)}
+.hauls li{border-top:2px solid var(--ink);padding-block:14px;display:grid;gap:4px}
+.hauls a{font:800 clamp(1.5rem,2.4vw,1.9rem)/1.1 var(--display);text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:.16em}
+@media (max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+</style>
