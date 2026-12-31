@@ -4,14 +4,14 @@ This folder is the whole website for **https://hmhaulaway.com**. It belongs to G
 
 You don't need to know how to code. You tell Claude or ChatGPT what you want in plain words, check what it did, and approve it.
 
-Your website files live in one place: the GitHub repository **Ggarduno1532/HmHaulaway-website**. That's the only one to pick when a tool asks which repository to use.
+Your website files live in one place: the GitHub repository **salesondemandio/hmhaulaway**. That's the only one to pick when a tool asks which repository to use.
 
 ## How it fits together
 
 | What | Where | What it does |
 |---|---|---|
-| Website files | GitHub: `Ggarduno1532/HmHaulaway-website` | Stores the site and the history of every change |
-| Hosting | Vercel, run by Sales On Demand | Puts the site online. Sales On Demand publishes the changes you approve here |
+| Website files | GitHub: `salesondemandio/hmhaulaway` | Stores the site and the history of every change |
+| Hosting | Vercel, run by Sales On Demand | Puts the site online. It updates by itself a few minutes after you approve a change here |
 | Google and Bing | Search Console and Bing Webmaster Tools | Already set up and verified. You are an owner in Google |
 | Web address | Canva | hmhaulaway.com renews through your Canva account. **Don't let it expire** |
 | Making changes | Claude or ChatGPT, connected to GitHub | Edits the files for you |
@@ -26,8 +26,7 @@ Your website files live in one place: the GitHub repository **Ggarduno1532/HmHau
 
 3. Open the **pull request** on GitHub. That's a change waiting for your approval. Read the summary and make sure it's what you asked for.
 4. If it looks right, click **Merge pull request**, then **Confirm merge**.
-5. Let Sales On Demand know you approved a change. They publish it to the live site.
-6. Once it's live, check the page on your phone.
+5. The live site updates by itself a few minutes later. Check the page on your phone.
 
 **One change at a time.** Small requests are easy to check and easy to undo.
 
@@ -108,7 +107,7 @@ Files that start with `real-` are your own job photos.
 ## Don't lose these
 
 - **Your Canva account.** The web address hmhaulaway.com renews there. If it expires, the site and your Google listing link stop working.
-- **Your GitHub account** (`Ggarduno1532`). It holds the website files.
+- **Your GitHub account** (`Ggarduno1532`). It's how you and your AI tool get into the website files.
 - **Your Google account.** It owns the Google Business Profile, Search Console and Analytics.
 
 ## Who to call
@@ -131,6 +130,6 @@ The full rules are in `AGENTS.md`. In short:
 
 - Built with [Astro](https://astro.build) as a static site. Node version is in `.node-version`.
 - Run it on a computer: `npm install`, then `npm run dev`. Build it: `npm run build`, which writes to `dist/`.
-- Hosted on Vercel in the Sales On Demand account, published from `main` by Sales On Demand. Build command `npm run build`, output folder `dist`.
+- Hosted on Vercel in the Sales On Demand account, published automatically from `main`. Pull requests get a preview link. Build command `npm run build`, output folder `dist`.
 - The live build has `PUBLIC_LIVE=true`. Any other build is hidden from Google and has Analytics off.
 - `vercel.json` sends www.hmhaulaway.com to hmhaulaway.com and holds the security settings and redirects. `middleware.js` gives AI assistants a plain-text copy of each page. `agent-ready/` supports that.

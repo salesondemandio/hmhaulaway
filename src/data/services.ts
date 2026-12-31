@@ -59,7 +59,7 @@ export const services: Service[] = [
   {
     slug: 'appliance-removal', name: 'Appliance Removal',
     short: 'Fridges, washers, dryers, stoves and water heaters hauled away.',
-    metaTitle: 'Appliance Removal in Las Vegas | HM Haulaway Services',
+    metaTitle: 'Appliance Removal in Las Vegas | HM Haulaway',
     metaDescription: 'Appliance removal in the Las Vegas Valley. Call or text a photo of your fridge, washer or dryer for a free quote, and tell us if it is still hooked up.',
     answer: `Appliance removal in the Las Vegas Valley is quoted by how many appliances are going and the trailer space they take. Call or text a photo for a free quote and tell us whether the appliance is still connected. Labor, dump fees and mileage are part of the price.`,
     includes: [
@@ -108,7 +108,7 @@ export const services: Service[] = [
   {
     slug: 'hot-tub-removal', name: 'Hot Tub Removal',
     short: 'Above-ground hot tubs and spas hauled off the deck, patio or slab.',
-    metaTitle: 'Hot Tub Removal in Las Vegas | HM Haulaway Services',
+    metaTitle: 'Hot Tub Removal in Las Vegas | HM Haulaway',
     metaDescription: 'Hot tub removal in the Las Vegas Valley, quoted by volume and labor. Text photos of the tub, the gate and the path out for a free, no-obligation estimate.',
     answer: 'Hot tub removal in the Las Vegas Valley is quoted by the trailer space the tub takes and the labor to get it out of your yard. Text photos of the tub, the gate and the path to the street for a free estimate with no obligation. Clean-up is included.',
     includes: [
@@ -157,7 +157,7 @@ export const services: Service[] = [
   {
     slug: 'carpet-removal', name: 'Carpet Removal',
     short: 'Old carpet and pad hauled away, rolled up or still on the floor.',
-    metaTitle: 'Carpet Removal in Las Vegas | HM Haulaway Services',
+    metaTitle: 'Carpet Removal in Las Vegas | HM Haulaway',
     metaDescription: 'Old carpet and pad removal in the Las Vegas Valley. Call or text a photo and tell us how many rooms for a free quote.',
     answer: `Carpet removal in the Las Vegas Valley is quoted by trailer volume. Call or text a photo for a free quote and tell us if the carpet is already pulled up or still on the floor. Labor, dump fees and mileage are part of the price.`,
     includes: [
@@ -181,7 +181,7 @@ export const services: Service[] = [
   {
     slug: 'yard-waste-removal', name: 'Yard Waste Clean Up',
     short: 'Branches, palm fronds and overgrown landscape cleared and hauled off.',
-    metaTitle: 'Yard Waste Clean Up in Las Vegas | HM Haulaway Services',
+    metaTitle: 'Yard Waste Clean Up in Las Vegas | HM Haulaway',
     metaDescription: 'Yard waste clean up in the Las Vegas Valley. Call or text photos of branches, fronds or overgrowth for a free quote.',
     answer: `Yard waste clean up in the Las Vegas Valley is quoted by the trailer space your branches, fronds and clippings fill. Call or text photos for a free, no-obligation quote. We have cleared landscaping along with other jobs, so tell us everything you want gone.`,
     includes: [
@@ -231,7 +231,7 @@ export const services: Service[] = [
   {
     slug: 'garage-cleanouts', name: 'Garage Cleanouts',
     short: 'Clear a packed garage, from a corner of boxes to wall to wall.',
-    metaTitle: 'Garage Cleanouts in Las Vegas | HM Haulaway Services',
+    metaTitle: 'Garage Cleanouts in Las Vegas | HM Haulaway',
     metaDescription: 'Garage cleanouts in the Las Vegas Valley, quoted by on-site estimate based on volume and labor. Text photos of your garage to get started today.',
     answer: 'Garage cleanouts in the Las Vegas Valley are quoted with an on-site estimate based on volume and labor, so a corner of boxes costs less than a garage packed to the door. Text photos first for a free estimate. Contact us before 10 AM and same-day service is usually possible.',
     includes: [
@@ -255,7 +255,7 @@ export const services: Service[] = [
   {
     slug: 'house-cleanouts', name: 'House Clean Outs',
     short: 'Whole-house or room-by-room clean outs before a sale or a move.',
-    metaTitle: 'House Clean Outs in Las Vegas | HM Haulaway Services',
+    metaTitle: 'House Clean Outs in Las Vegas | HM Haulaway',
     metaDescription: 'House clean outs in the Las Vegas Valley, quoted by on-site estimate based on volume and labor. Text photos of each room for a free estimate.',
     answer: 'House clean outs in the Las Vegas Valley are quoted with an on-site estimate based on volume and labor, whether it is one room or the whole property. Text photos of each room first for a free estimate. If the items match your pictures, there is no adjustment when we arrive.',
     includes: [
@@ -280,7 +280,7 @@ export const services: Service[] = [
   {
     slug: 'estate-cleanouts', name: 'Estate Cleanouts',
     short: 'Clearing a loved one\'s home, with usable items donated where possible.',
-    metaTitle: 'Estate Cleanouts in Las Vegas | HM Haulaway Services',
+    metaTitle: 'Estate Cleanouts in Las Vegas | HM Haulaway',
     metaDescription: 'Estate cleanouts in the Las Vegas Valley, quoted by on-site estimate based on volume and labor. Family-owned. Text photos for a free estimate.',
     answer: 'Estate cleanouts in the Las Vegas Valley are quoted with an on-site estimate based on volume and labor, after your family has taken what it wants to keep. HM Haulaway is family-owned too. Text photos first for a free estimate. Items that are not waste get donated or recycled.',
     includes: [
@@ -304,7 +304,7 @@ export const services: Service[] = [
   {
     slug: 'hoarder-cleanouts', name: 'Hoarder Clean Outs',
     short: 'Homes with heavy accumulation cleared, starting with a few photos.',
-    metaTitle: 'Hoarder Clean Outs in Las Vegas | HM Haulaway Services',
+    metaTitle: 'Hoarder Clean Outs in Las Vegas | HM Haulaway',
     metaDescription: 'Hoarder clean outs in the Las Vegas Valley, quoted by on-site estimate based on volume and labor. Start with a few photos by text. Free and no obligation.',
     answer: 'Hoarder clean outs in the Las Vegas Valley are quoted with an on-site estimate based on volume and labor, because these homes take more time to clear than the load size alone suggests. Start by texting a few photos for a free, no-obligation estimate. Nothing needs to be tidied first.',
     includes: [
@@ -329,7 +329,7 @@ export const services: Service[] = [
   {
     slug: 'apartment-cleanouts', name: 'Apartment Clean Outs',
     short: 'Move-out clean outs, including units up a flight of stairs or behind a gate.',
-    metaTitle: 'Apartment Clean Outs in Las Vegas | HM Haulaway Services',
+    metaTitle: 'Apartment Clean Outs in Las Vegas | HM Haulaway',
     metaDescription: 'Apartment clean outs in the Las Vegas Valley, quoted by on-site estimate based on volume and labor. Text photos and your unit floor for a free estimate.',
     answer: 'Apartment clean outs in the Las Vegas Valley are quoted with an on-site estimate based on volume and labor, so tell us the floor, the distance from parking and what is left in the unit. Text photos first for a free estimate with no obligation. Clean-up is included.',
     includes: [
@@ -378,7 +378,7 @@ export const services: Service[] = [
   {
     slug: 'eviction-cleanouts', name: 'Eviction Cleanouts',
     short: 'Clearing what is left behind so a rental can be turned over.',
-    metaTitle: 'Eviction Cleanouts in Las Vegas | HM Haulaway Services',
+    metaTitle: 'Eviction Cleanouts in Las Vegas | HM Haulaway',
     metaDescription: 'Eviction cleanouts in the Las Vegas Valley for landlords and property managers, quoted by on-site estimate based on volume and labor. Text us photos.',
     answer: 'Eviction cleanouts in the Las Vegas Valley are quoted with an on-site estimate based on volume and labor, for landlords and property managers turning over a rental. Text photos for a free estimate with no obligation. Contact us before 10 AM and same-day service is usually possible.',
     includes: [

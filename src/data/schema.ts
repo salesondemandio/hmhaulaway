@@ -27,7 +27,7 @@ const business = {
   hasOfferCatalog: reference(catalogId),
 };
 
-const website = { '@type': 'WebSite', '@id': websiteId, url: `${biz.url}/`, name: 'HM Haulaway', alternateName: biz.name, publisher: reference(businessId), inLanguage: 'en-US' };
+const website = { '@type': 'WebSite', '@id': websiteId, url: `${biz.url}/`, name: biz.name, alternateName: 'HM Haulaway', publisher: reference(businessId), inLanguage: 'en-US' };
 
 const owner = { '@type': 'Person', '@id': ownerId, name: biz.owner, jobTitle: 'Owner', url: abs('/about/'), worksFor: reference(businessId) };
 

@@ -82,12 +82,12 @@ Never add passwords, keys or tokens to any file.
 
 1. Run `npm install` once, then `npm run build`. It must finish with no errors.
 2. Check the page you changed in the built output or with `npm run dev`.
-3. Work on a new branch and open a pull request with a plain-language title, for example "Change Saturday hours to 8 AM to 4 PM". Don't push straight to `main`.
+3. Work on a new branch and open a pull request with a plain-language title, for example "Change Saturday hours to 8 AM to 4 PM". Don't push straight to `main`, because `main` publishes to the live site.
 4. In the pull request, list what changed and anything Gabe should double-check (a phone number, a spelling of a name, a photo).
 
 ## Technical notes
 
 - Astro static site. Node version is in `.node-version`. Addresses end with a slash.
-- Hosted on Vercel in the Sales On Demand account. The live site is built from `main` with `PUBLIC_LIVE=true`; any other build is hidden from Google and has Analytics off.
+- Hosted on Vercel in the Sales On Demand account. Merging to `main` publishes the live site automatically. Pull requests get a preview link; previews are hidden from Google and have Analytics off.
 - Structured data is generated in `src/data/schema.ts`. FAQ markup must match the visible question and answer word for word.
 - Questions about hosting, the domain, Google or Bing: Sales On Demand, https://salesondemand.io.
