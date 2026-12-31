@@ -131,5 +131,5 @@ The full rules are in `AGENTS.md`. In short:
 - Built with [Astro](https://astro.build) as a static site. Node version is in `.node-version`.
 - Run it on a computer: `npm install`, then `npm run dev`. Build it: `npm run build`, which writes to `dist/`.
 - Hosted on Vercel in the Sales On Demand account, published automatically from `main`. Pull requests get a preview link. Build command `npm run build`, output folder `dist`.
-- The live build has `PUBLIC_LIVE=true`. Any other build is hidden from Google and has Analytics off.
+- Vercel's production build is the live site. Any other build, including pull request previews, is hidden from Google and has Analytics off.
 - `vercel.json` sends www.hmhaulaway.com to hmhaulaway.com and holds the security settings and redirects. `middleware.js` gives AI assistants a plain-text copy of each page. `agent-ready/` supports that.
