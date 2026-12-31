@@ -27,7 +27,7 @@ Last updated ${lastUpdated.label}.
 - Labor, dump fees, mileage and clean-up are included in every quote.
 - Cleanouts and construction debris are quoted on site, based on volume and labor.
 - Items that are not waste are donated or recycled.
-- Dumpster rentals are driveway-safe.
+- Dumpster rentals are driveway-safe 15-yard dumpsters, out for 1 to 3 days.
 - Load size guide: ${biz.url}/load-size/
 
 ## Services

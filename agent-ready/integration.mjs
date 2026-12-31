@@ -89,6 +89,28 @@ function makeTurndown() {
       && !!node.querySelector('h1,h2,h3,h4,h5,h6,p,div,ul,ol,li,img'),
     replacement: (content, node) => `\n\n${content.trim()}\n\n[Open](${node.getAttribute('href')})\n\n`,
   });
+  // Tables become pipe tables. Without this every cell lands on its own line and the rows are lost.
+  td.addRule('table', {
+    filter: 'table',
+    replacement: (_c, node) => {
+      const cell = (el) => (el.textContent || '').replace(/\s+/g, ' ').trim().replace(/\|/g, '\\|');
+      // Turndown's built-in DOM has no iterable querySelectorAll, so walk child nodes by tag name.
+      const kids = (el, names) => Array.from({ length: el.childNodes.length }, (_, i) => el.childNodes[i]).filter((n) => names.includes(n.nodeName));
+      const trs = [];
+      for (const part of kids(node, ['THEAD', 'TBODY', 'TFOOT', 'TR'])) trs.push(...(part.nodeName === 'TR' ? [part] : kids(part, ['TR'])));
+      const rows = trs.map((tr) => kids(tr, ['TH', 'TD']).map(cell)).filter((r) => r.length);
+      if (!rows.length) return '';
+      const width = Math.max(...rows.map((r) => r.length));
+      const line = (r) => `| ${Array.from({ length: width }, (_, i) => r[i] ?? '').join(' | ')} |`;
+      const [head, ...body] = rows;
+      return `\n\n${[line(head), line(Array(width).fill('---')), ...body.map(line)].join('\n')}\n\n`;
+    },
+  });
+  // A <details> question reads as a bold line, so it can be told apart from its answer.
+  td.addRule('summary', {
+    filter: 'summary',
+    replacement: (content) => `\n\n**${content.trim()}**\n\n`,
+  });
   return td;
 }
 

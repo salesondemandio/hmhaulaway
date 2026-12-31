@@ -474,7 +474,7 @@ export const services: Service[] = [
       { q: 'How much does dumpster rental cost in Las Vegas?', a: 'Call or text us your location and what is going in, and we will give you a free quote for your job.' },
       { q: 'Should I rent a dumpster or hire junk removal?', a: `With a dumpster rental, you load it yourself on your own time. With junk removal, we do the loading, and the quote is based on trailer volume. Call or send us a photo and ask which makes more sense.` },
       { q: 'Do you deliver dumpsters to Henderson?', a: 'Henderson is in our service area, along with the rest of the Las Vegas Valley. Send your address or zip code when you text.' },
-      { q: 'What sizes do you have?', a: 'Text us and ask. Tell us what you are throwing away and we can talk through what fits.' },
+      { q: 'What sizes do you have?', a: 'Our rentals are driveway-safe 15-yard dumpsters, out for 1 to 3 days. Tell us what you are throwing away and we can talk through what fits.' },
       { q: 'Do I need a permit to put a dumpster on the street?', a: 'Text us and ask, and check with your city or HOA too. A spot on your own driveway is usually the simplest place to start.' },
       { q: 'Can you pick it up the same day?', a: 'We have dropped off a rental in the morning and picked it up that afternoon. Tell us your timing and ask.' },
     ],
